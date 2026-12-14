@@ -188,18 +188,17 @@ Mobile Devices
 
 The final scope and implementation of features may evolve during development.
 
-📂 Project Directory Structure
+## 📂 Project Directory Structure
 
 The project follows a modular directory structure to keep files organized, maintainable, and easy to navigate.
 
-text
+```text
 DigiStyle/
 │
 ├── index.html
 ├── README.md
 │
 ├── pages/
-│   │
 │   ├── home/
 │   │   └── index.html
 │   │
@@ -228,7 +227,6 @@ DigiStyle/
 │       └── faq.html
 │
 ├── css/
-│   │
 │   ├── base/
 │   │   ├── reset.css
 │   │   ├── variables.css
@@ -251,7 +249,6 @@ DigiStyle/
 │       └── responsive.css
 │
 ├── js/
-│   │
 │   ├── core/
 │   │   └── main.js
 │   │
@@ -270,7 +267,6 @@ DigiStyle/
 │       └── helpers.js
 │
 ├── assets/
-│   │
 │   ├── images/
 │   │   ├── banners/
 │   │   ├── products/
@@ -283,6 +279,7 @@ DigiStyle/
 └── docs/
     ├── project-plan.md
     └── task-distribution.md
+```
 
 📁 Directory Description
 Directory	Description
