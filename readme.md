@@ -299,28 +299,28 @@ js/pages/	Page-specific JavaScript
 js/utils/	Reusable helper functions
 assets/	Images, fonts, icons and other assets
 docs/	Project documentation
-🌿 Git Branch Strategy
+### 🌿 Branch Structure
 
-To maintain an organized workflow and prevent conflicts, the project uses a structured Git branching strategy.
-
-Branch Structure
-text
+```text
 main
 │
 └── develop
     │
     ├── group/nozhan
+    │   │
     │   ├── feature/home-page
     │   ├── feature/products-page
     │   ├── feature/product-details
     │   └── feature/search-page
     │
     └── group/fatemeh
+        │
         ├── feature/user-dashboard
         ├── feature/authentication
         ├── feature/shopping-cart
         ├── feature/wishlist
         └── feature/shared-pages
+```
 
 Branch Responsibilities
 Branch	Purpose
