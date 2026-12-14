@@ -1,11 +1,13 @@
-🛍️ DigiStyle — Front-End Development Project
+🛍️ DigiStyle
+
+<h1 align="center">DigiStyle — Front-End Development</h1>
+
+<h3 align="center">A Collaborative Team-Based Web Development Project</h3>
 
 <p align="center">
-<strong>A Collaborative Team-Based Web Development Project</strong>
-</p>
-
-<p align="center">
-Building a Front-End Replica of DigiStyle using HTML, CSS & JavaScript
+Recreating the Front-End Experience of DigiStyle
+<br/>
+Using HTML5, CSS3 & JavaScript
 </p>
 
 <p align="center">
@@ -16,6 +18,10 @@ Building a Front-End Replica of DigiStyle using HTML, CSS & JavaScript
 <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
 </p>
 
+<p align="center">
+<strong>Tehran Technical Institute | Fardis Branch</strong>
+</p>
+
 📌 About The Project
 
 DigiStyle Front-End is a collaborative web development project inspired by the design, structure, and user experience of the DigiStyle online fashion store.
@@ -24,7 +30,7 @@ This project is being developed by a team of students as part of their internshi
 
 Our main objective is to recreate the front-end experience of DigiStyle, including its homepage, product pages, shopping features, and user dashboard.
 
-The development process is based on teamwork, task distribution, code collaboration, and practical implementation of front-end development concepts.
+The project is developed through teamwork, task distribution, code collaboration, and practical implementation of front-end development concepts.
 
 🎯 Project Objectives
 Recreate the visual design and user interface of DigiStyle.
@@ -40,10 +46,10 @@ Improve teamwork, problem-solving, and project management skills.
 Technology	Purpose
 HTML5	Website structure and semantic markup
 CSS3	Styling, layouts, animations and responsive design
-JavaScript	Interactions and dynamic functionality
+JavaScript	Interactive elements and dynamic functionality
 Git	Version control
-GitHub	Repository management and team collaboration
-VS Code	Code editor
+GitHub	Repository management and collaboration
+Visual Studio Code	Code editor
 👥 Team Organization
 
 The project is managed by one project leader and organized into two development groups.
@@ -135,7 +141,7 @@ These components are coordinated and reviewed by the project leader.
 
 The project aims to recreate the main sections of the DigiStyle website.
 
-🏠 1. Home Page
+🏠 01. Home Page
 Main Header and Navigation
 Promotional Banners
 Main Slider
@@ -144,7 +150,7 @@ Product Categories
 Special Offers
 Popular Brands
 Footer
-🛍️ 2. Products Section
+🛍️ 02. Products Section
 Product Listing
 Product Categories
 Product Details
@@ -153,7 +159,7 @@ Product Information
 Product Filters
 Sorting Options
 Search Results
-👤 3. User Section
+👤 03. User Section
 Login Page
 Registration Page
 User Dashboard
@@ -161,26 +167,26 @@ User Profile
 Personal Information
 Order History
 Address Management
-🛒 4. Shopping Section
+🛒 04. Shopping Section
 Shopping Cart
 Wishlist
 Checkout Interface
 Order Summary
 Product Quantity Management
-📄 5. Shared Pages
+📄 05. Shared Pages
 About Us
 Contact Us
 Frequently Asked Questions (FAQ)
-📱 6. Responsive Design
+📱 06. Responsive Design
 
-All major pages should be designed to support:
+All major pages should support:
 
 Desktop
 Laptop
 Tablet
 Mobile Devices
 
-The final scope and implementation of features may evolve during the development process.
+The final scope and implementation of features may evolve during development.
 
 📂 Project Directory Structure
 
@@ -264,6 +270,7 @@ DigiStyle/
 │       └── helpers.js
 │
 ├── assets/
+│   │
 │   ├── images/
 │   │   ├── banners/
 │   │   ├── products/
@@ -277,7 +284,7 @@ DigiStyle/
     ├── project-plan.md
     └── task-distribution.md
 
-📁 Directory Explanation
+📁 Directory Description
 Directory	Description
 pages/	All website pages, organized by category
 pages/home/	Homepage
@@ -445,9 +452,11 @@ This project is not affiliated with, sponsored by, or officially connected to Di
 
 All trademarks, logos, images, and original content belong to their respective owners.
 
-🚀 Our Team
+<h2 align="center">🚀 Our Team</h2>
 
-One Team. One Goal. One Project.
+<p align="center">
+<strong>One Team. One Goal. One Project.</strong>
+</p>
 
 Name	Role
 Mohammad Reza	Project Leader
