@@ -1,0 +1,442 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #222;
+    direction: rtl;
+}
+
+/* محدوده اصلی پروژه؛ وسط صفحه */
+.jabe1 {
+    width: min(1080px, calc(100% - 40px));
+    margin: 100px auto 50px;
+    position: relative;
+}
+
+/* مسیر صفحه */
+.nava1 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 0 0 24px;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.masir-link1 {
+    color: #999;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.masir-link1:hover {
+    color: #444;
+}
+
+.masir-sep1 {
+    color: #c8c8c8;
+}
+
+.onvan1 {
+    margin: 0 0 22px;
+    color: #222;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* دسته بندی های بچگانه */
+.daste1 {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.dastebox1 {
+    width: 185px;
+    min-height: 74px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f7f8fa;
+    color: #222;
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: background .2s ease;
+}
+
+.dastebox1:hover {
+    background: #eef0f3;
+}
+
+.aks1 {
+    width: 48px;
+    height: 60px;
+    flex: 0 0 48px;
+    overflow: hidden;
+    background: #eee;
+}
+
+.aks1 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* نوار فیلترها؛ کنار هم و در محدوده وسط صفحه */
+.filterha1 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    position: relative;
+    z-index: 5;
+    margin-bottom: 18px;
+}
+
+.sort1,
+.gheymat1,
+.brand1 {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.sorttitle1,
+.gheymattitle1,
+.brandtitle1 {
+    min-height: 38px;
+    padding: 0 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #222;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sort1 {
+    width: 70px;
+}
+
+.sorttitle1 {
+    width: 100%;
+}
+
+/* پنل مرتب سازی: باکس کوچک و اسکرول داخلی */
+.sortlist1 {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: calc(100% + 3px);
+    right: 0;
+    width: 225px;
+    max-height: 260px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    z-index: 20;
+    transition: opacity .15s ease;
+}
+
+.sort1:hover .sortlist1,
+.sort1:focus-within .sortlist1 {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sort-radio1 {
+    margin: 7px 0 7px 7px;
+    accent-color: #333;
+    vertical-align: middle;
+}
+
+.sort-option1 {
+    display: inline-block;
+    width: calc(100% - 28px);
+    padding: 5px 0;
+    color: #444;
+    font-size: 12px;
+    line-height: 1.8;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.sortlist1::-webkit-scrollbar,
+.brandlist1::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sortlist1::-webkit-scrollbar-thumb,
+.brandlist1::-webkit-scrollbar-thumb {
+    background: #c7c7cf;
+    border-radius: 8px;
+}
+
+/* پنل قیمت */
+.gheymat1 {
+    width: 155px;
+}
+
+.gheymattitle1 {
+    width: 100%;
+}
+
+.gheymat1 > :not(.gheymattitle1) {
+    display: block;
+}
+
+.gheymat1 > .price-range,
+.gheymat1 > .range-labels,
+.gheymat1 > .boxs {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gheymat1:hover > .price-range,
+.gheymat1:hover > .range-labels,
+.gheymat1:hover > .boxs,
+.gheymat1:focus-within > .price-range,
+.gheymat1:focus-within > .range-labels,
+.gheymat1:focus-within > .boxs {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* خود پنل قیمت */
+.price-range,
+.range-labels,
+.boxs {
+    position: absolute;
+    right: 0;
+    width: 300px;
+    background: #fff;
+}
+
+.price-range {
+    top: 41px;
+    height: 48px;
+    padding: 12px 14px 0;
+    border: 1px solid #eee;
+    border-bottom: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+    direction: ltr;
+}
+
+.price-range::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 22px;
+    height: 4px;
+    border-radius: 4px;
+    background: #dedede;
+}
+
+.price-range input[type="range"] {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    width: calc(100% - 28px);
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: none;
+}
+
+.price-range input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: transparent;
+}
+
+.price-range input[type="range"]::-moz-range-track {
+    height: 4px;
+    background: transparent;
+}
+
+.price-range input[type="range"]::-webkit-slider-thumb {
+    width: 15px;
+    height: 15px;
+    margin-top: -5px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #555;
+    box-shadow: 0 0 0 1px #999;
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.price-range input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #555;
+    box-shadow: 0 0 0 1px #999;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.range-labels {
+    top: 89px;
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 14px 0;
+    color: #888;
+    font-size: 11px;
+    border-left: 1px solid #eee;
+    border-right: 1px solid #eee;
+}
+
+.boxs {
+    top: 115px;
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 14px 12px;
+    color: #555;
+    font-size: 11px;
+    border: 1px solid #eee;
+    border-top: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+}
+
+.boxleft,
+.boxright {
+    display: flex;
+    gap: 4px;
+}
+
+/* برند */
+.brand1 {
+    width: 145px;
+}
+
+.brandtitle1 {
+    width: 100%;
+}
+
+.brandbox1 {
+    position: absolute;
+    top: calc(100% + 3px);
+    right: 0;
+    width: 370px;
+    padding: 12px 14px 0;
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    z-index: 30;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease;
+}
+
+.brand1:hover .brandbox1,
+.brand1:focus-within .brandbox1 {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.search1 {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    direction: rtl;
+    border: 1px solid #ddd;
+    border-radius: 24px;
+    background: #fff;
+}
+
+.search1 input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: right;
+}
+
+.search1 i {
+    color: #999;
+    font-size: 16px;
+    flex: 0 0 auto;
+}
+
+.brandlist1 {
+    height: 260px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 5px 8px 2px;
+}
+
+.branditem1 {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brandlabel1 {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.brandfa1 {
+    color: #222;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.branden1 {
+    color: #aaa;
+    font-size: 11px;
+    direction: ltr;
+    margin-right: auto;
+}
+
+.branditem1 input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #333;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+
