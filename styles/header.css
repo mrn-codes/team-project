@@ -129,6 +129,14 @@ a {
     gap: 22px;
     white-space: nowrap;
 }
+#heart-icon{
+    height: 40px;
+    width: 30px;
+}
+#cart-icon{
+    height: 40px;
+    width: 20px;
+}
 
 .header-actions a {
     font-size: 25px;
