@@ -21,10 +21,16 @@
             <a href="#">بچه گانه</a>
         </nav>
         <div class="search-box">
-    <input
-        type="text"
-        placeholder="جستجو در دیجی استایل"
-    >
+    <div class="search-box">
+    <input type="text">
+
+    <div class="search-placeholder">
+        <span>جستجو در </span>
+        <strong>دیجی‌استایل</strong>
+    </div>
+
+    <i class="fa fa-search"></i>
+</div>
 
     <button type="button" class="search-btn">
         <svg
@@ -44,20 +50,42 @@
  </div>
 
         <div class="header-actions">
-            <a href="#" title="ورود و ثبت نام">
-                <span>ورود|ثبت نام</span>
-            </a>
+          <a href="#" class="login-link" title="ورود و ثبت نام">
+           <svg xmlns="http://www.w3.org/2000/svg"
+         width="24" height="24"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M10 17l5-5-5-5"/>
+        <path d="M15 12H3"/>
+        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+       </svg>
+
+          <span>ورود | ثبت نام</span>
+        </a>
 
             <a href="#" id="heart-icon">
                 <i>
                     <img id="heart-icon" src="../../icones/heart.svg" alt="heart">
                 </i>
+                <div class="favorite-popup">
+                    <img src="../../images/favorite-popup.jpg" alt="علاقه‌مندی‌های">
+                   <p>لیست علاقه‌مندی‌های شما خالی است.</p>
+        
+                </div>
             </a>
 
-             <a href="#" id="heart-icon">
+             <a href="#" id="cart-icon">
                 <i>
                     <img id="cart-icon" src="../../icones/cart.svg" alt="heart">
                 </i>
+                <div class="cart-popup">
+                 <img src="../../images/sabad.jpg" alt="سبد خرید">
+                    <p>سبد خرید شما خالی است.</p>
+                </div>
             </a>
         </div>
     </div>    
