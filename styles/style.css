@@ -1,860 +1,1606 @@
  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+ @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
 
+ :root {
+     --wine: #940000;
+     --wine-dark: #940000;
+     --text: #292929;
+     --muted: #777;
+     --line: #e8e8e8;
+     --page-width: 1440px;
+ }
 
-        :root {
-            --wine: #940000;
-            --wine-dark: #940000;
-            --text: #292929;
-            --muted: #777;
-            --line: #e8e8e8;
-            --page-width: 1440px;
-        }
+ * {
+     box-sizing: border-box;
+ }
 
-        * {
-            box-sizing: border-box;
-        }
+ html {
+     scroll-behavior: smooth;
+ }
 
-        html {
-            scroll-behavior: smooth;
-        }
+ body {
+     margin: 0;
+     background: #fff;
+     color: var(--text);
+     font-family: "NOTO Sans Arabic", sans-serif;
+ }
 
-        body {
-            margin: 0;
-            background: #fff;
-            color: var(--text);
-            font-family: "NOTO Sans Arabic", sans-serif;
-        }
+ button,
+ a {
+     font: inherit;
+ }
 
-        button,
-        a {
-            font: inherit;
-        }
+ .hero-arrow img {
+     width: 20px;
+     height: 20px;
+     filter: brightness(0);
+ }
 
-        .hero-arrow img {
-            width: 20px;
-            height: 20px;
-            filter: brightness(0);
-        }
+ button {
+     cursor: pointer;
+ }
 
-        button {
-            cursor: pointer;
-        }
+ a {
+     color: inherit;
+     text-decoration: none;
+ }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+ img {
+     max-width: 100%;
+ }
 
-        img {
-            max-width: 100%;
-        }
+ .page-content {
+     width: 100%;
+     overflow: hidden;
+ }
 
-        .page-content {
-            width: 100%;
-            overflow: hidden;
-        }
+ /* first section, main slider*/
 
-        /* first section, main slider*/
+ .hero-section {
+     width: 100%;
+ }
 
-        .hero-section {
-            width: 100%;
-        }
+ .hero-swiper {
+     position: relative;
+     width: 100%;
+     overflow: hidden;
+ }
 
-        .hero-swiper {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-        }
+ .hero-slide {
+     height: clamp(260px, 33vw, 470px);
+     overflow: hidden;
+     background: #f0eeee;
+ }
 
-        .hero-slide {
-            height: clamp(260px, 33vw, 470px);
-            overflow: hidden;
-            background: #f0eeee;
-        }
+ .hero-image {
+     display: block;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+ }
 
-        .hero-image {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+ .hero-arrow {
+     position: absolute;
+     z-index: 5;
+     top: 50%;
+     transform: translateY(-50%);
 
-        .hero-arrow {
-            position: absolute;
-            z-index: 5;
-            top: 50%;
-            transform: translateY(-50%);
+     display: grid;
+     place-items: center;
 
-            display: grid;
-            place-items: center;
+     width: 38px;
+     height: 38px;
 
-            width: 38px;
-            height: 38px;
+     padding: 0;
+     border: none;
+     border-radius: 50%;
 
-            padding: 0;
-            border: none;
-            border-radius: 50%;
+     background: rgba(255, 255, 255, 0.82);
+     color: #333;
 
-            background: rgba(255, 255, 255, 0.82);
-            color: #333;
+     font-size: 30px;
+     line-height: 1;
 
-            font-size: 30px;
-            line-height: 1;
+     transition: background 0.2s ease;
+ }
 
-            transition: background 0.2s ease;
-        }
+ .hero-arrow:hover {
+     background: #fff;
+ }
 
-        .hero-arrow:hover {
-            background: #fff;
-        }
+ .hero-next {
+     right: 28px;
+ }
 
-        .hero-next {
-            right: 28px;
-        }
+ .hero-prev {
+     left: 28px;
+ }
 
-        .hero-prev {
-            left: 28px;
-        }
+ /*white circles*/
 
-        /*white circles*/
+ .hero-pagination {
+     position: absolute;
+     z-index: 5;
+     bottom: 18px !important;
 
-        .hero-pagination {
-            position: absolute;
-            z-index: 5;
-            bottom: 18px !important;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     gap: 5px;
+ }
 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-        }
+ .hero-pagination .swiper-pagination-bullet {
+     width: 7px;
+     height: 7px;
 
-        .hero-pagination .swiper-pagination-bullet {
-            width: 7px;
-            height: 7px;
+     margin: 0 !important;
 
-            margin: 0 !important;
+     opacity: 1;
+     background: rgba(255, 255, 255, 0.65);
 
-            opacity: 1;
-            background: rgba(255, 255, 255, 0.65);
+     transition: all 0.25s ease;
+ }
 
-            transition: all 0.25s ease;
-        }
+ .hero-pagination .swiper-pagination-bullet-active {
+     width: 22px;
+     border-radius: 10px;
+     background: #fff;
+ }
 
-        .hero-pagination .swiper-pagination-bullet-active {
-            width: 22px;
-            border-radius: 10px;
-            background: #fff;
-        }
+ /* section titles و مشاهده همه*/
+ .section-shell {
+     width: min(var(--page-width), calc(100% - 48px));
+     margin: 42px auto;
+ }
 
-        /* section titles و مشاهده همه*/
-        .section-shell {
-            width: min(var(--page-width), calc(100% - 48px));
-            margin: 42px auto;
-        }
+ .section-heading {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 20px;
 
-        .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+     margin-bottom: 20px;
+ }
 
-            margin-bottom: 20px;
-        }
+ .section-heading h2,
+ .section-title {
+     margin: 0;
+     font-size: 21px;
+     font-weight: 600;
+ }
 
-        .section-heading h2,
-        .section-title {
-            margin: 0;
-            font-size: 21px;
-            font-weight: 600;
-        }
+ .view-all {
+     display: inline-flex;
+     align-items: center;
+     gap: 9px;
 
-        .view-all {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
+     white-space: nowrap;
+     font-size: 13px;
+ }
 
-            white-space: nowrap;
-            font-size: 13px;
-        }
+ .view-all span {
+     display: inline-grid;
+     place-items: center;
+     width: 30px;
+     height: 30px;
+     color: black;
+     border: 1px solid #fff;
+     border-radius: 50%;
+     background-color: #fff;
+     font-size: 23px;
+     line-height: 1;
+     transition: all 0.2s ease;
+ }
 
-        .view-all span {
-            display: inline-grid;
-            place-items: center;
-            width: 30px;
-            height: 30px;
-            color: black;
-            border: 1px solid #fff;
-            border-radius: 50%;
-            background-color: #fff;
-            font-size: 23px;
-            line-height: 1;
-            transition: all 0.2s ease;
-        }
-
-        /*view-all:hover span {
+ /*view-all:hover span {
     background: var(--wine);
     color: #fff;
     border-color: var(--wine);
 }*/
 
-        /* second section خوش‌قیمت‌های امروز*/
+ /* second section خوش‌قیمت‌های امروز*/
+
+ .deals-section {
+     width: 100%;
+     margin: 34px 0;
+     padding: 28px max(24px, calc((100% - var(--page-width)) / 2)) 32px;
+     background: var(--wine);
+     color: #fff;
+ }
+
+ .deals-heading {
+     margin-bottom: 18px;
+ }
+
+ .deals-swiper,
+ .accessory-swiper,
+ .category-swiper {
+     position: relative;
+     padding: 2px 0 8px;
+ }
+
+ .product-swiper .swiper-slide {
+     height: auto;
+ }
+
+ /* product cards*/
+
+ .product-card {
+     position: relative;
+     min-width: 0;
+     height: 100%;
+     overflow: hidden;
+     background: #fff;
+     color: var(--text);
+ }
+
+ /* product img*/
+
+ .product-image {
+     display: block;
+     width: 100%;
+     height: 235px;
+     padding: 12px 8px 0;
+     object-fit: contain;
+     background: #fff;
+ }
+
+ /* favorite heart*/
+
+ .favorite-button {
+     position: absolute;
+     z-index: 2;
+     top: 10px;
+     left: 10px;
+
+     display: grid;
+     place-items: center;
+
+     width: 28px;
+     height: 28px;
+     padding: 0;
+
+     border: none;
+     background: transparent;
+
+     color: #5e5e5e;
+     font-size: 26px;
+     line-height: 1;
+
+     transition: color 0.2s ease;
+ }
+
+ .fa-heart {
+     color: #222;
+     font-size: 20px;
+ }
+
+ .favorite-button:hover,
+ .favorite-button.active {
+     color: var(--wine);
+ }
+
+ /* discount %*/
+
+ .discount-badge {
+     position: absolute;
+     z-index: 2;
+     top: 184px;
+     right: 10px;
+
+     padding: 2px 6px;
+
+     background: var(--wine);
+     color: #fff;
+
+     font-size: 11px;
+ }
+
+ /* product info*/
+
+ .product-info {
+     padding: 12px 12px 15px;
+     font-size: 12px;
+ }
+
+ .product-info p {
+     margin: 0 0 7px;
+ }
+
+ .product-brand {
+     font-weight: 700;
+ }
+
+ .product-name {
+     min-height: 35px;
+
+     color: #777;
+     line-height: 1.7;
+ }
+
+ .price-row {
+     display: flex;
+     flex-direction: row;
+     align-items: center;
+     flex-wrap: wrap;
+     gap: 7px;
+ }
+
+ /* Keep the discount label beside the crossed-out price in today's deals. */
+ .deals-section .discount-badge {
+     position: static;
+     display: inline-block;
+     order: 2;
+     padding: 3px 6px;
+     font-size: 11px;
+     line-height: 1.4;
+ }
+
+ .deals-section .price-row del {
+     order: 1;
+     font-size: 13px;
+ }
+
+ .deals-section .price-row strong {
+     order: 3;
+     font-size: 16px;
+     font-weight: 700;
+ }
 
-        .deals-section {
-            width: 100%;
-            margin: 34px 0;
-            padding: 28px max(24px, calc((100% - var(--page-width)) / 2)) 32px;
-            background: var(--wine);
-            color: #fff;
-        }
+ .price-row del {
+     color: #aaa;
+     font-size: 16px;
+ }
 
-        .deals-heading {
-            margin-bottom: 18px;
-        }
+ .price-row strong {
+     color: #333;
+     font-size: 13px;
+     font-weight: 500;
+ }
 
-        .deals-swiper,
-        .accessory-swiper,
-        .category-swiper {
-            position: relative;
-            padding: 2px 0 8px;
-        }
+ .price-row small,
+ .product-info small,
+ .feature-price small {
+     font-size: 15px;
+     font-weight: 500;
+ }
 
-        .product-swiper .swiper-slide {
-            height: auto;
-        }
+ /* product slider arrows*/
 
-        /* product cards*/
+ .round-arrow {
+     position: absolute;
+     z-index: 4;
+     top: 42%;
+
+     display: grid;
+     place-items: center;
 
-        .product-card {
-            position: relative;
+     width: 34px;
+     height: 34px;
+     padding: 0;
 
-            min-width: 0;
-            height: 100%;
+     border: none;
+     border-radius: 50%;
 
-            overflow: hidden;
+     background: #fff;
+     color: #333;
 
-            background: #fff;
-            color: var(--text);
-        }
+     box-shadow: 0 1px 5px #0001;
 
-        /* product img*/
+     font-size: 25px;
+     line-height: 1;
 
-        .product-image {
-            display: block;
-
-            width: 100%;
-            height: 235px;
-
-            padding: 12px 8px 0;
-
-            object-fit: contain;
-            background: #fff;
-        }
-
-        /* favorite heart*/
-
-        .favorite-button {
-            position: absolute;
-            z-index: 2;
-            top: 10px;
-            left: 10px;
-
-            display: grid;
-            place-items: center;
-
-            width: 28px;
-            height: 28px;
-            padding: 0;
-
-            border: none;
-            background: transparent;
-
-            color: #5e5e5e;
-            font-size: 26px;
-            line-height: 1;
-
-            transition: color 0.2s ease;
-        }
-
-        .fa-heart {
-            color: #222;
-            font-size: 20px;
-        }
-
-        .favorite-button:hover,
-        .favorite-button.active {
-            color: var(--wine);
-        }
-
-        /* discount %*/
-
-        .discount-badge {
-            position: absolute;
-            z-index: 2;
-            top: 184px;
-            right: 10px;
-
-            padding: 2px 6px;
-
-            background: var(--wine);
-            color: #fff;
-
-            font-size: 11px;
-        }
-
-        /* product info*/
-
-        .product-info {
-            padding: 12px 12px 15px;
-            font-size: 12px;
-        }
-
-        .product-info p {
-            margin: 0 0 7px;
-        }
-
-        .product-brand {
-            font-weight: 700;
-        }
-
-        .product-name {
-            min-height: 35px;
-
-            color: #777;
-            line-height: 1.7;
-        }
-
-        .price-row {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        /* Keep the discount label beside the crossed-out price in today's deals. */
-        .deals-section .discount-badge {
-            position: static;
-            display: inline-block;
-            order: 2;
-            padding: 3px 6px;
-            font-size: 11px;
-            line-height: 1.4;
-        }
-
-        .deals-section .price-row del {
-            order: 1;
-            font-size: 13px;
-        }
-
-        .deals-section .price-row strong {
-            order: 3;
-            font-size: 16px;
-            font-weight: 700;
-        }
-
-        .price-row del {
-            color: #aaa;
-            font-size: 16px;
-        }
-
-        .price-row strong {
-            color: #333;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .price-row small,
-        .product-info small,
-        .feature-price small {
-            font-size: 15px;
-            font-weight: 500;
-        }
-
-        /* product slider arrows*/
-
-        .round-arrow {
-            position: absolute;
-            z-index: 4;
-            top: 42%;
-
-            display: grid;
-            place-items: center;
-
-            width: 34px;
-            height: 34px;
-            padding: 0;
-
-            border: none;
-            border-radius: 50%;
-
-            background: #fff;
-            color: #333;
-
-            box-shadow: 0 1px 5px #0001;
-
-            font-size: 25px;
-            line-height: 1;
-
-            transition: background 0.2s ease;
-        }
-
-        .round-arrow:hover {
-            background: #f0f0f0;
-        }
-
-        .deals-next,
-        .accessory-next,
-        .category-next {
-            right: 8px;
-        }
-
-        .deals-prev,
-        .accessory-prev,
-        .category-prev {
-            left: 8px;
-        }
-
-        .deals-section .round-arrow {
-            background: rgba(255, 255, 255, 0.9);
-        }
-
-
-
-
-
-        /* section 3  دسته‌بندی‌های دایره‌ای*/
-
-        .category-section {
-            margin-top: 40px;
-        }
-
-        .category-swiper {
-            padding: 5px 0 12px;
-        }
-
-        .category-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-
-            text-align: center;
-            font-size: 13px;
-        }
-
-        .category-item img {
-            display: block;
-
-            width: min(100%, 150px);
-            aspect-ratio: 1;
-
-            border-radius: 50%;
-            object-fit: cover;
-
-            background: #f4f4f4;
-
-            transition: transform 0.25s ease;
-        }
-
-        .category-item:hover img {
-            transform: scale(1.04);
-        }
-
-        .category-item span {
-            min-height: 22px;
-        }
-
-        /* section 4  اکسسوری*/
-        .accessory-section {
-            margin-top: 46px;
-        }
-
-        .simple-card .product-image {
-            height: 225px;
-        }
-
-        .simple-card .product-info strong {
-            display: block;
-            margin-top: 12px;
-            font-size: 13px;
-        }
-
-        /* section 5 برندهای منتخب*/
-
-        .brands-section {
-            margin-top: 50px;
-        }
-
-        .brands-section .section-title {
-            margin-bottom: 20px;
-        }
-
-        .brands-swiper {
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .brands-swiper .swiper-wrapper {
-            display: flex;
-            gap: 0 !important;
-            transition-timing-function: linear !important;
-        }
-
-        .brands-swiper .swiper-slide.brand-item {
-            height: 100%;
-            width: 180px !important;
-            flex: 0 0 180px;
-            background: #fff;
-            margin: 0 4px !important;
-            padding: 0;
-            overflow: hidden;
-            box-sizing: border-box;
-        }
-
-        .brands-swiper .brand-item img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-
-
-        /* section 6 استایل مهسا حجازی‌فر
+     transition: background 0.2s ease;
+ }
+
+ .round-arrow:hover {
+     background: #f0f0f0;
+ }
+
+ .deals-next,
+ .accessory-next,
+ .category-next {
+     right: 8px;
+ }
+
+ .deals-prev,
+ .accessory-prev,
+ .category-prev {
+     left: 8px;
+ }
+
+ .deals-section .round-arrow {
+     background: rgba(255, 255, 255, 0.9);
+ }
+
+
+
+
+
+ /* section 3  دسته‌بندی‌های دایره‌ای*/
+
+ .category-section {
+     margin-top: 40px;
+ }
+
+ .category-swiper {
+     padding: 5px 0 12px;
+ }
+
+ .category-item {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 12px;
+
+     text-align: center;
+     font-size: 13px;
+ }
+
+ .category-item img {
+     display: block;
+
+     width: min(100%, 150px);
+     aspect-ratio: 1;
+
+     border-radius: 50%;
+     object-fit: cover;
+
+     background: #f4f4f4;
+
+     transition: transform 0.25s ease;
+ }
+
+ .category-item:hover img {
+     transform: scale(1.04);
+ }
+
+ .category-item span {
+     min-height: 22px;
+ }
+
+ /* section 4  اکسسوری*/
+ .accessory-section {
+     margin-top: 46px;
+ }
+
+ .simple-card .product-image {
+     height: 225px;
+ }
+
+ .simple-card .product-info strong {
+     display: block;
+     margin-top: 12px;
+     font-size: 13px;
+ }
+
+ /* section 5 برندهای منتخب*/
+
+ .brands-section {
+     margin-top: 50px;
+ }
+
+ .brands-section .section-title {
+     margin-bottom: 20px;
+ }
+
+ .brands-swiper {
+     width: 100%;
+     overflow: hidden;
+ }
+
+ .brands-swiper .swiper-wrapper {
+     display: flex;
+     gap: 0 !important;
+     transition-timing-function: linear !important;
+ }
+
+ .brands-swiper .swiper-slide.brand-item {
+     height: 100%;
+     width: 180px !important;
+     flex: 0 0 180px;
+     background: #fff;
+     margin: 0 4px !important;
+     padding: 0;
+     overflow: hidden;
+     box-sizing: border-box;
+ }
+
+ .brands-swiper .brand-item img {
+     display: block;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+ }
+
+
+
+ /* section 6 استایل مهسا حجازی‌فر
 */
 
-        .style-feature {
-            margin-top: 48px;
-            margin-bottom: 64px;
-        }
-
-        .style-feature .section-title {
-            margin-bottom: 18px;
-        }
-
-        /* Product details stay on the left while the main image stays on the right. */
-        .feature-layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-            gap: 28px;
-            align-items: stretch;
-            direction: ltr;
-            background: #fff;
-            border: #e6e6e6 1px solid;
-        }
-
-        /* Keep product information on the left side of the main image. */
-        .feature-details {
-            display: grid;
-            grid-template-columns: 1fr;
-            align-content: start;
-            direction: rtl;
-            padding: 8px 22px 8px 12px;
-        }
-
-        /* Show the five related product images in one aligned row. */
-        .feature-thumbnails {
-            display: flex;
-            justify-content: flex-start;
-            gap: 8px;
-            margin-bottom: 28px;
-        }
-
-        .feature-thumbnails img {
-            width: calc(20% - 7px);
-            height: 132px;
-            object-fit: contain;
-            background: #fff;
-            border: 1px solid #dedede;
-        }
-
-        /* Place the all-products link below the thumbnails on the left. */
-        .all-products-link {
-            justify-self: start;
-            margin: 0 auto 28px 0;
-            color: #333;
-            font-size: 13px;
-        }
-
-        /* Align the selected product information to the right. */
-        .feature-product-copy {
-            text-align: right;
-        }
-
-        .feature-product-copy h3 {
-            margin: 0 0 12px;
-            font-size: 18px;
-            font-weight: 600;
-        }
-
-        .feature-product-copy p {
-            margin: 10px 0;
-            color: #888;
-            font-size: 13px;
-        }
-
-        .feature-product-copy .rating {
-            color: #444;
-        }
-
-        .rating span {
-            color: #d7a54a;
-        }
-
-        /* Keep the final price, previous price and discount on one line. */
-        .feature-price-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-top: 24px;
-        }
-
-        .feature-price {
-            display: inline-block;
-            color: #444;
-            font-size: 19px;
-            font-weight: 700;
-        }
-
-        .feature-price-row del {
-            color: #aaa;
-            font-size: 13px;
-        }
-
-        .feature-discount {
-            display: inline-block;
-            padding: 3px 6px;
-            background: #940000;
-            color: #fff;
-            font-size: 11px;
-            line-height: 1.4;
-        }
-
-        .feature-options {
-            margin-top: 18px !important;
-        }
-
-        .feature-options span {
-            padding: 0 5px;
-        }
-
-        /* Display the available sizes in a neat horizontal row. */
-        .size-options {
-            display: flex;
-            gap: 7px;
-            margin: 12px 0 22px;
-        }
-
-        .size-options button {
-            min-width: 68px;
-            height: 40px;
-            border: 1px solid #ddd;
-            background: transparent;
-            color: #444;
-            transition: border-color 0.2s ease;
-        }
-
-        .size-options button:hover,
-        .size-options button.selected {
-            border-color: #333;
-        }
-
-        /* Keep the cart and favorite actions aligned in one row. */
-        .feature-actions {
-            display: flex;
-            align-items: stretch;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .add-to-cart {
-            flex: 1;
-            min-width: 0;
-            min-height: 48px;
-            border: none;
-            background: #202b3a;
-            color: #fff;
-            font-size: 13px;
-            transition: background 0.2s ease;
-        }
-
-        .feature-actions .favorite-button {
-            position: static;
-            width: 48px;
-            height: 48px;
-            flex: 0 0 48px;
-            border: 1px solid #bcbcbc;
-            background: #fff;
-            color: #333;
-            font-size: 22px;
-        }
-
-        .add-to-cart:hover {
-            background: #111a27;
-        }
-
-        /* Match the wide product image proportions in the reference layout. */
-        .feature-image-wrap {
-            height: 100%;
-            overflow: hidden;
-            background: #eee8e2;
-        }
-
-        .feature-image {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /*responsive tablet and small laptop*/
-
-        @media (max-width: 900px) {
-
-            .section-shell {
-                width: calc(100% - 28px);
-                margin: 30px auto;
-            }
-
-            .deals-section {
-                padding: 22px 14px;
-            }
-
-            .product-image {
-                height: 200px;
-            }
-
-            .brand-item {
-                height: 190px;
-            }
-
-            .feature-layout {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                gap: 14px;
-            }
-
-            .feature-details {
-                padding: 8px 12px;
-            }
-
-            .feature-thumbnails img {
-                height: 88px;
-            }
-        }
-
-        /* responsive phone*/
-
-        @media (max-width: 600px) {
-
-            /* بنر اصلی */
-
-            .hero-slide {
-                height: 210px;
-            }
-
-            .hero-next {
-                right: 10px;
-            }
-
-            .hero-prev {
-                left: 10px;
-            }
-
-            .hero-arrow {
-                width: 32px;
-                height: 32px;
-                font-size: 25px;
-            }
-
-            /* titles*/
-
-            .section-heading h2,
-            .section-title {
-                font-size: 17px;
-            }
-
-            .section-heading {
-                margin-bottom: 14px;
-            }
-
-            .view-all {
-                font-size: 11px;
-            }
-
-            /*product card*/
-
-            .product-image {
-                height: 170px;
-            }
-
-            .discount-badge {
-                top: 135px;
-            }
-
-            .product-info {
-                padding: 9px;
-            }
-
-            .product-info p {
-                font-size: 11px;
-            }
-
-            .favorite-button {
-                top: 7px;
-                right: 7px;
-            }
-
-            /* دسته‌بندی‌ها */
-
-            .category-item img {
-                width: 94px;
-            }
-
-            /* brands*/
-
-            .brand-item {
-                height: 145px;
-            }
-
-            /* mahsa hejazifar style*/
-
-            .feature-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .feature-image-wrap {
-                order: -1;
-                height: 300px;
-            }
-
-            .feature-image {
-                height: 100%;
-            }
-
-            .feature-thumbnails img {
-                height: 70px;
-            }
-
-            .feature-details {
-                padding: 16px;
-            }
-
-            .feature-price {
-                font-size: 16px;
-            }
-
-            .feature-thumbnails img {
-                height: 70px;
-            }
-        }
-
-        /* large display*/
-        @media (min-width: 1200px) {
-
-            .deals-section {
-                padding-left: max(24px, calc((100% - var(--page-width)) / 2));
-                padding-right: max(24px, calc((100% - var(--page-width)) / 2));
-            }
-        }
+ .style-feature {
+     margin-top: 48px;
+     margin-bottom: 64px;
+ }
+
+ .style-feature .section-title {
+     margin-bottom: 18px;
+ }
+
+ /* Product details stay on the left while the main image stays on the right. */
+ .feature-layout {
+     display: grid;
+     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+     gap: 28px;
+     align-items: stretch;
+     direction: ltr;
+     background: #fff;
+     border: #e6e6e6 1px solid;
+ }
+
+ /* Keep product information on the left side of the main image. */
+ .feature-details {
+     display: grid;
+     grid-template-columns: 1fr;
+     align-content: start;
+     direction: rtl;
+     padding: 8px 22px 8px 12px;
+ }
+
+ /* Show the five related product images in one aligned row. */
+ .feature-thumbnails {
+     display: flex;
+     justify-content: flex-start;
+     gap: 8px;
+     margin-bottom: 28px;
+ }
+
+ .feature-thumbnails img {
+     width: calc(20% - 7px);
+     height: 132px;
+     object-fit: contain;
+     background: #fff;
+     border: 1px solid #dedede;
+ }
+
+ /* Place the all-products link below the thumbnails on the left. */
+ .all-products-link {
+     justify-self: start;
+     margin: 0 auto 28px 0;
+     color: #333;
+     font-size: 13px;
+ }
+
+ /* Align the selected product information to the right. */
+ .feature-product-copy {
+     text-align: right;
+ }
+
+ .feature-product-copy h3 {
+     margin: 0 0 12px;
+     font-size: 18px;
+     font-weight: 600;
+ }
+
+ .feature-product-copy p {
+     margin: 10px 0;
+     color: #888;
+     font-size: 13px;
+ }
+
+ .feature-product-copy .rating {
+     color: #444;
+ }
+
+ .rating span {
+     color: #d7a54a;
+ }
+
+ /* Keep the final price, previous price and discount on one line. */
+ .feature-price-row {
+     display: flex;
+     align-items: center;
+     flex-wrap: wrap;
+     gap: 7px;
+     margin-top: 24px;
+ }
+
+ .feature-price {
+     display: inline-block;
+     color: #444;
+     font-size: 19px;
+     font-weight: 700;
+ }
+
+ .feature-price-row del {
+     color: #aaa;
+     font-size: 13px;
+ }
+
+ .feature-discount {
+     display: inline-block;
+     padding: 3px 6px;
+     background: #940000;
+     color: #fff;
+     font-size: 11px;
+     line-height: 1.4;
+ }
+
+ .feature-options {
+     margin-top: 18px !important;
+ }
+
+ .feature-options span {
+     padding: 0 5px;
+ }
+
+ /* Display the available sizes in a neat horizontal row. */
+ .size-options {
+     display: flex;
+     gap: 7px;
+     margin: 12px 0 22px;
+ }
+
+ .size-options button {
+     min-width: 68px;
+     height: 40px;
+     border: 1px solid #ddd;
+     background: transparent;
+     color: #444;
+     transition: border-color 0.2s ease;
+ }
+
+ .size-options button:hover,
+ .size-options button.selected {
+     border-color: #333;
+ }
+
+ /* Keep the cart and favorite actions aligned in one row. */
+ .feature-actions {
+     display: flex;
+     align-items: stretch;
+     gap: 10px;
+     margin-top: 8px;
+ }
+
+ .add-to-cart {
+     flex: 1;
+     min-width: 0;
+     min-height: 48px;
+     border: none;
+     background: #202b3a;
+     color: #fff;
+     font-size: 13px;
+     transition: background 0.2s ease;
+ }
+
+ .feature-actions .favorite-button {
+     position: static;
+     width: 48px;
+     height: 48px;
+     flex: 0 0 48px;
+     border: 1px solid #bcbcbc;
+     background: #fff;
+     color: #333;
+     font-size: 22px;
+ }
+
+ .add-to-cart:hover {
+     background: #111a27;
+ }
+
+ /* Match the wide product image proportions in the reference layout. */
+ .feature-image-wrap {
+     height: 100%;
+     overflow: hidden;
+     background: #eee8e2;
+ }
+
+ .feature-image {
+     display: block;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+ }
+
+ /*responsive tablet and small laptop*/
+
+ @media (max-width: 900px) {
+
+     .section-shell {
+         width: calc(100% - 28px);
+         margin: 30px auto;
+     }
+
+     .deals-section {
+         padding: 22px 14px;
+     }
+
+     .product-image {
+         height: 200px;
+     }
+
+     .brand-item {
+         height: 190px;
+     }
+
+     .feature-layout {
+         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+         gap: 14px;
+     }
+
+     .feature-details {
+         padding: 8px 12px;
+     }
+
+     .feature-thumbnails img {
+         height: 88px;
+     }
+ }
+
+ /* responsive phone*/
+
+ @media (max-width: 600px) {
+
+     /* بنر اصلی */
+
+     .hero-slide {
+         height: 210px;
+     }
+
+     .hero-next {
+         right: 10px;
+     }
+
+     .hero-prev {
+         left: 10px;
+     }
+
+     .hero-arrow {
+         width: 32px;
+         height: 32px;
+         font-size: 25px;
+     }
+
+     /* titles*/
+
+     .section-heading h2,
+     .section-title {
+         font-size: 17px;
+     }
+
+     .section-heading {
+         margin-bottom: 14px;
+     }
+
+     .view-all {
+         font-size: 11px;
+     }
+
+     /*product card*/
+
+     .product-image {
+         height: 170px;
+     }
+
+     .discount-badge {
+         top: 135px;
+     }
+
+     .product-info {
+         padding: 9px;
+     }
+
+     .product-info p {
+         font-size: 11px;
+     }
+
+     .favorite-button {
+         top: 7px;
+         right: 7px;
+     }
+
+     /* دسته‌بندی‌ها */
+
+     .category-item img {
+         width: 94px;
+     }
+
+     /* brands*/
+
+     .brand-item {
+         height: 145px;
+     }
+
+     /* mahsa hejazifar style*/
+
+     .feature-layout {
+         grid-template-columns: 1fr;
+     }
+
+     .feature-image-wrap {
+         order: -1;
+         height: 300px;
+     }
+
+     .feature-image {
+         height: 100%;
+     }
+
+     .feature-thumbnails img {
+         height: 70px;
+     }
+
+     .feature-details {
+         padding: 16px;
+     }
+
+     .feature-price {
+         font-size: 16px;
+     }
+
+     .feature-thumbnails img {
+         height: 70px;
+     }
+ }
+
+ /* large display*/
+ @media (min-width: 1200px) {
+
+     .deals-section {
+         padding-left: max(24px, calc((100% - var(--page-width)) / 2));
+         padding-right: max(24px, calc((100% - var(--page-width)) / 2));
+     }
+ }
+
+
+
+
+ :root {
+     --ink: #292929;
+     --muted: #777;
+     --line: #e7e7e7;
+     --discount: #940000;
+     --surface: #f5f5f5;
+ }
+
+ * {
+     box-sizing: border-box;
+ }
+
+ html {
+     scroll-behavior: smooth;
+ }
+
+ body {
+     margin: 0;
+     background: #fff;
+     color: var(--ink);
+     font-family: "Vazirmatn", Tahoma, sans-serif;
+     direction: rtl;
+ }
+
+ a {
+     color: inherit;
+     text-decoration: none;
+ }
+
+ button {
+     font: inherit;
+ }
+
+ .homepage-sections {
+     width: 100%;
+     max-width: 1600px;
+     margin: 0 auto;
+     padding: 28px 24px 56px;
+ }
+
+ .product-section {
+     position: relative;
+     margin: 0 0 46px;
+ }
+
+ .section-heading {
+     min-height: 48px;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 18px;
+     margin-bottom: 12px;
+ }
+
+ .section-heading h2 {
+     margin: 0;
+     font-size: clamp(18px, 1.6vw, 23px);
+     font-weight: 600;
+     line-height: 1.6;
+     white-space: nowrap;
+ }
+
+ .section-all-link {
+     display: inline-flex;
+     align-items: center;
+     gap: 9px;
+     flex-shrink: 0;
+     color: #555;
+     font-size: 12px;
+     white-space: nowrap;
+ }
+
+ .section-all-link span {
+     font-size: 20px;
+     line-height: 1;
+ }
+
+ .products-shell {
+     position: relative;
+     padding-inline: 0;
+ }
+
+ .product-swiper {
+     overflow: hidden;
+     padding: 0 0 8px;
+ }
+
+ .product-swiper .swiper-wrapper {
+     align-items: stretch;
+ }
+
+ .product-card {
+     position: relative;
+     height: auto;
+     min-width: 0;
+     background: #fff;
+     text-align: right;
+ }
+
+ .product-image-link {
+     display: block;
+ }
+
+ .product-image {
+     position: relative;
+     width: 100%;
+     aspect-ratio: 0.79 / 1;
+     background: #fff;
+     overflow: hidden;
+ }
+
+ .product-image img {
+     display: block;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     position: relative;
+     z-index: 1;
+ }
+
+ .product-image img[src=""],
+ .product-image img:not([src]) {
+     display: none;
+ }
+
+ .image-placeholder {
+     position: absolute;
+     inset: 0;
+     display: grid;
+     place-items: center;
+     color: #b8b8b8;
+     font: 500 11px/1 Arial, sans-serif;
+     letter-spacing: 2px;
+     background: linear-gradient(135deg, #f7f7f7, #ededed);
+ }
+
+ .product-image:has(img[src]:not([src=""])) .image-placeholder {
+     display: none;
+ }
+
+ .favorite-button {
+     position: absolute;
+     z-index: 3;
+     top: 10px;
+     left: 10px;
+     width: 29px;
+     height: 29px;
+     display: grid;
+     place-items: center;
+     padding: 4px;
+     border: 0;
+     background: rgba(255, 255, 255, .72);
+     border-radius: 50%;
+     cursor: pointer;
+ }
+
+ .favorite-button svg {
+     width: 19px;
+     height: 19px;
+     fill: transparent;
+     stroke: #222;
+     stroke-width: 1.65;
+     stroke-linejoin: round;
+     transition: fill .18s ease, stroke .18s ease, transform .18s ease;
+ }
+
+ .favorite-button[aria-pressed="true"] svg {
+     fill: #b94149;
+     stroke: #b94149;
+ }
+
+ .favorite-button:active svg {
+     transform: scale(.88);
+ }
+
+ .product-info {
+     padding: 9px 2px 0;
+     min-height: 106px;
+ }
+
+ .product-brand {
+     margin: 0 0 3px;
+     font-size: 12px;
+     font-weight: 600;
+ }
+
+ .product-name {
+     margin: 0 0 8px;
+     color: #686868;
+     font-size: 11px;
+     line-height: 1.7;
+     min-height: 19px;
+     display: -webkit-box;
+     line-clamp: 2;
+     -webkit-line-clamp: 2;
+     -webkit-box-orient: vertical;
+     overflow: hidden;
+ }
+
+ .product-price {
+     display: flex;
+     flex-wrap: wrap;
+     align-items: center;
+     gap: 4px 7px;
+     font-size: 11px;
+ }
+
+ .product-price del {
+     color: #aaa;
+     font-size: 10px;
+ }
+
+ .product-price strong {
+     width: 100%;
+     font-size: 12px;
+     font-weight: 600;
+ }
+
+ .discount {
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     padding: 1px 5px;
+     color: white;
+     background: var(--discount);
+     font-size: 10px;
+     min-height: 17px;
+ }
+
+ .slider-arrow {
+     position: absolute;
+     z-index: 8;
+     top: 25%;
+     width: 38px;
+     height: 38px;
+     border: 0;
+     border-radius: 50%;
+     background: rgba(255, 255, 255, .92);
+     box-shadow: 0 1px 7px rgba(0, 0, 0, .12);
+     display: grid;
+     place-items: center;
+     cursor: pointer;
+     color: #292929;
+     font-size: 25px;
+     transition: background .2s, transform .2s;
+ }
+
+ .slider-arrow:hover {
+     background: #292929;
+     color: white;
+     transform: scale(1.04);
+ }
+
+ .slider-arrow span {
+     transform: translateY(-1px);
+ }
+
+ .slider-arrow--prev {
+     right: 8px;
+ }
+
+ .slider-arrow--next {
+     left: 8px;
+ }
+
+ .all-products-tile {
+     position: absolute;
+     z-index: 6;
+     left: 0;
+     top: 0;
+     height: calc(100% - 8px);
+     width: 116px;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     align-items: center;
+     gap: 7px;
+     padding: 12px;
+     text-align: center;
+     color: #333;
+     background: rgba(255, 255, 255, .68);
+     -webkit-backdrop-filter: blur(7px);
+     backdrop-filter: blur(7px);
+     border-right: 1px solid rgba(255, 255, 255, .8);
+     box-shadow: 12px 0 22px rgba(255, 255, 255, .22);
+     font-size: 11px;
+ }
+
+ .all-products-tile::before {
+     content: "";
+     position: absolute;
+     inset: 0;
+     background: linear-gradient(90deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .2));
+     pointer-events: none;
+ }
+
+ .all-products-tile>* {
+     position: relative;
+ }
+
+ .all-products-tile strong {
+     font-size: 14px;
+     font-weight: 600;
+ }
+
+ .all-products-arrow {
+     display: grid;
+     place-items: center;
+     width: 34px;
+     height: 34px;
+     border-radius: 50%;
+     background: #292929;
+     color: #fff;
+     font-size: 22px;
+     margin-top: 5px;
+ }
+
+ .section-heading--with-filters {
+     flex-wrap: wrap;
+ }
+
+ .section-filters {
+     display: flex;
+     gap: 8px;
+     align-items: center;
+     margin-inline-start: auto;
+ }
+
+ .filter-chip {
+     border: 1px solid transparent;
+     padding: 7px 12px;
+     background: transparent;
+     color: #555;
+     cursor: pointer;
+     font-size: 11px;
+     white-space: nowrap;
+ }
+
+ .filter-chip.is-active {
+     background: #222;
+     color: #fff;
+ }
+
+ @media (min-width: 1400px) {
+     .homepage-sections {
+         padding-inline: 32px;
+     }
+
+     .product-swiper {
+         padding-inline: 0;
+     }
+ }
+
+ @media (max-width: 1000px) {
+     .homepage-sections {
+         padding-inline: 18px;
+     }
+
+     .all-products-tile {
+         width: 96px;
+     }
+
+     .all-products-tile strong {
+         font-size: 12px;
+     }
+
+     .section-heading h2 {
+         font-size: 18px;
+     }
+
+     .section-filters {
+         order: 3;
+         width: 100%;
+         overflow-x: auto;
+         margin: 0;
+     }
+
+     .section-heading--with-filters .section-all-link {
+         margin-inline-start: auto;
+     }
+ }
+
+ @media (max-width: 600px) {
+     .homepage-sections {
+         padding: 20px 12px 36px;
+     }
+
+     .product-section {
+         margin-bottom: 34px;
+     }
+
+     .section-heading {
+         gap: 10px;
+         margin-bottom: 9px;
+     }
+
+     .section-heading h2 {
+         font-size: 16px;
+     }
+
+     .section-all-link {
+         font-size: 10px;
+         gap: 4px;
+     }
+
+     .all-products-tile {
+         width: 74px;
+         gap: 5px;
+         font-size: 9px;
+         padding: 5px;
+     }
+
+     .all-products-tile strong {
+         font-size: 10px;
+     }
+
+     .all-products-arrow {
+         width: 27px;
+         height: 27px;
+         font-size: 18px;
+     }
+
+     .slider-arrow {
+         width: 30px;
+         height: 30px;
+         font-size: 21px;
+     }
+
+     .product-info {
+         padding-top: 7px;
+     }
+
+     .product-brand {
+         font-size: 11px;
+     }
+
+     .product-name {
+         font-size: 10px;
+     }
+
+     .product-price strong {
+         font-size: 11px;
+     }
+
+     .favorite-button {
+         top: 6px;
+         left: 6px;
+         width: 26px;
+         height: 26px;
+     }
+
+     .favorite-button svg {
+         width: 17px;
+         height: 17px;
+     }
+ }
+
+ /* Keep carousel spacing and product layout consistent across screen sizes. */
+
+
+ /* Updated styles for product cards, filters and carousel layout. */
+ .section-heading {
+     flex-wrap: wrap;
+ }
+
+ .section-heading--with-filters {
+     align-items: center;
+ }
+
+ .section-filters {
+     order: 3;
+     width: 100%;
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: flex-start;
+     gap: 10px;
+     margin: 12px 0 15px;
+     padding: 2px 0;
+ }
+
+ .filter-chip {
+     min-width: 76px;
+     min-height: 42px;
+     padding: 8px 16px;
+     border: 1px solid #d8d8d8;
+     border-radius: 3px;
+     background: #fff;
+     color: #555;
+     font-size: 12px;
+     transition: background .22s ease, color .22s ease, border-color .22s ease, transform .22s ease;
+ }
+
+ .filter-chip:hover {
+     background: #eeeeee;
+     border-color: #c9c9c9;
+     color: #222;
+ }
+
+ .filter-chip.is-active {
+     background: #222;
+     border-color: #222;
+     color: #fff;
+ }
+
+ .filter-chip:focus-visible,
+ .slider-arrow:focus-visible {
+     outline: 2px solid #777;
+     outline-offset: 3px;
+ }
+
+ /* Emphasize product prices and discount information. */
+ .product-price {
+     gap: 5px 8px;
+ }
+
+ .product-price strong {
+     width: 100%;
+     order: 2;
+     color: #171717;
+     font-size: 18px;
+     font-weight: 800;
+     letter-spacing: -.2px;
+     line-height: 1.7;
+ }
+
+ .product-price del {
+     order: 1;
+     font-size: 14px;
+     font-weight: 800;
+ }
+
+ .product-price .discount {
+     order: 0;
+     padding: 0 8px;
+     font-size: 12px;
+ }
+
+ /* Style carousel navigation buttons. */
+ .slider-arrow {
+     top: 34%;
+     width: 42px;
+     height: 42px;
+     border: 1px solid rgba(0, 0, 0, .08);
+     border-radius: 50%;
+     background: rgba(255, 255, 255, .96);
+     box-shadow: 0 3px 14px rgba(0, 0, 0, .14);
+     font-size: 27px;
+     transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+ }
+
+ .slider-arrow:hover {
+     background: #222;
+     color: #fff;
+     box-shadow: 0 5px 17px rgba(0, 0, 0, .2);
+     transform: scale(1.07);
+ }
+
+ /* Style the final view-all-products slide. */
+ .all-products-tile {
+     position: relative;
+     inset: auto;
+     width: auto;
+     height: auto;
+     min-height: 100%;
+     flex-direction: row;
+     justify-content: center;
+     align-items: center;
+     gap: 10px;
+     padding: 12px;
+     border: 1px solid #e8e8e8;
+     border-radius: 3px;
+     background: #f8f8f8;
+     box-shadow: none;
+     -webkit-backdrop-filter: none;
+     backdrop-filter: none;
+     font-size: 12px;
+     text-align: center;
+     transition: background .2s ease, border-color .2s ease;
+ }
+
+ .all-products-tile::before {
+     display: none;
+ }
+
+ .all-products-tile strong {
+     font-size: 13px;
+     font-weight: 700;
+ }
+
+ .all-products-arrow {
+     flex: 0 0 34px;
+     width: 34px;
+     height: 34px;
+     margin: 0;
+     border: 1px solid #292929;
+     background: #292929;
+     color: #fff;
+     border-radius: 50%;
+     font-size: 20px;
+     transition: transform .2s ease, background .2s ease;
+ }
+
+ .all-products-tile:hover {
+     background: #efefef;
+     border-color: #d7d7d7;
+ }
+
+ .all-products-tile:hover .all-products-arrow {
+     transform: translateX(-3px);
+ }
+
+ .all-products-tile>* {
+     position: relative;
+ }
+
+ @media (max-width: 600px) {
+     .section-filters {
+         gap: 7px;
+         margin: 10px 0 12px;
+     }
+
+     .filter-chip {
+         min-width: 65px;
+         min-height: 38px;
+         padding: 6px 10px;
+         font-size: 10px;
+     }
+
+     .product-price strong {
+         font-size: 13px;
+     }
+
+     .all-products-tile {
+         gap: 6px;
+         padding: 7px;
+         font-size: 10px;
+     }
+
+     .all-products-tile strong {
+         font-size: 10px;
+     }
+
+     .all-products-arrow {
+         width: 27px;
+         height: 27px;
+         flex-basis: 27px;
+         font-size: 17px;
+     }
+
+     .slider-arrow {
+         width: 32px;
+         height: 32px;
+         font-size: 21px;
+     }
+ }
+
+ /* Align section titles, dividers and view-all links. */
+ .section-heading {
+     display: flex;
+     align-items: center;
+     flex-wrap: wrap;
+     gap: 12px;
+     margin-bottom: 16px;
+ }
+
+ .section-heading h2 {
+     display: flex;
+     align-items: center;
+     flex: 1 1 auto;
+     min-width: 0;
+     gap: 14px;
+ }
+
+ .section-heading h2::after {
+     content: "";
+     display: block;
+     flex: 1 1 auto;
+     min-width: 24px;
+     height: 1px;
+     background: #f0f0f0;
+ }
+
+ .section-heading .section-all-link {
+     display: inline-flex;
+     align-items: center;
+     flex: 0 0 auto;
+     gap: 8px;
+     color: #555;
+     font-size: 12px;
+     white-space: nowrap;
+ }
+
+ .section-heading .section-all-link span {
+     display: grid;
+     place-items: center;
+     width: 30px;
+     height: 30px;
+     border-radius: 50%;
+     background: #292929;
+     color: #fff;
+     font-size: 18px;
+     transition: transform .2s ease, background .2s ease;
+ }
+
+ .section-heading .section-all-link:hover span {
+     background: #555;
+     transform: translateX(-3px);
+ }
+
+ /* Hide navigation arrows when the carousel reaches either end. */
+ .slider-arrow.is-hidden {
+     opacity: 0;
+     visibility: hidden;
+     pointer-events: none;
+     transform: scale(.85);
+ }
+
+ .slider-arrow {
+     transition: opacity .25s ease, visibility .25s ease, transform .25s ease,
+         background .2s ease, color .2s ease, box-shadow .2s ease;
+ }
+
+ @media (max-width: 600px) {
+     .section-heading {
+         gap: 8px;
+         margin-bottom: 13px;
+     }
+
+     .section-heading h2 {
+         gap: 8px;
+     }
+
+     .section-heading .section-all-link {
+         gap: 5px;
+         font-size: 10px;
+     }
+
+     .section-heading .section-all-link span {
+         width: 26px;
+         height: 26px;
+         font-size: 16px;
+     }
+ }
+
+ #originals:not(.products-ready) .swiper-wrapper,
+ #popular-jeans:not(.products-ready) .swiper-wrapper {
+     visibility: hidden;
+ }
