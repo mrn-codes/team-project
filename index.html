@@ -1,13 +1,606 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="./styles/style.css">
-</head>
+    <title>Digistyle | صفحه اصلی</title>
+    <!-- Swiper CSS: برای اسلایدرها -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+ <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    </head>
+
 <body>
-    <h1>Hello, world!</h1>
-</body>
-<script src="./js/script.js"></script>
-</html>
+    <script src="./js/script.js"></script>
+    <main class="page-content">
+        <!--first section , main slider-->
+
+        <section class="hero-section" aria-label="بنرهای اصلی">
+
+            <div class="swiper hero-swiper">
+                <div class="swiper-wrapper">
+                    <!-- 1 banner-->
+                    <div class="swiper-slide hero-slide">
+                        <img src="images/section1.jpg" alt="بنر اصلی اول" class="hero-image">
+                    </div>
+                    <!--  2 banner-->
+                    <div class="swiper-slide hero-slide">
+                        <img src="./images/section1-2.webp" alt="بنر اصلی دوم" class="hero-image">
+                    </div>
+                    <!--  3 banner-->
+                    <div class="swiper-slide hero-slide">
+                        <img src="./images/section1-3.jpg" alt="بنر اصلی سوم" class="hero-image">
+                    </div>
+                    <!-- 4 banner -->
+                    <div class="swiper-slide hero-slide">
+                        <img src="./images/section1-4.jpg" alt="بنر اصلی چهارم" class="hero-image">
+                    </div>
+                    <!-- 5 banner-->
+                    <div class="swiper-slide hero-slide">
+                        <img src="./images/section1-5.webp" alt="بنر اصلی پنجم" class="hero-image">
+                    </div>
+                    <!-- 6 banner-->
+                    <div class="swiper-slide hero-slide">
+                        <img src="./images/section1-6.webp" alt="بنر اصلی ششم" class="hero-image">
+                    </div>
+                </div>
+                <!--arrow to the right and left-->
+                <button class="hero-arrow hero-next" type="button" aria-label="بنر بعدی">
+                    <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/arrow-right.svg" alt="">
+                </button>
+
+                <button class="hero-arrow hero-prev" type="button" aria-label="بنر قبلی">
+                    <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/arrow-left.svg" alt="">
+                </button>
+                <!-- white circles below the banner-->
+                <div class="hero-pagination"></div>
+            </div>
+
+        </section>
+        <!-- section 2 خوش‌ قیمت‌های امروز -->
+        <section class="deals-section">
+
+            <div class="section-heading deals-heading">
+                <h2>خوش‌قیمت‌های امروز</h2>
+
+                <a href="#" class="view-all">
+                    مشاهده همه
+                    <span aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+            </div>
+
+            <div class="swiper product-swiper deals-swiper">
+
+                <div class="swiper-wrapper">
+                    <!-- محصول ۱ -->
+                    <article class="swiper-slide product-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+                        <img src="./images/section2-1.jpg" alt="کیف دستی" class="product-image">
+                        <div class="product-info">
+                            <p class="product-brand">بیورا</p>
+                            <p class="product-name">کیف دستی زنانه</p>
+
+                            <div class="price-row">
+                                <del>۱۲,۸۰۰,۰۰۰</del>
+                                <span class="discount-badge">٪۲۰</span>
+                                <strong>
+                                    ۱۰,۲۴۰,۰۰۰
+                                    <small>تومان</small>
+
+                                </strong>
+
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!--product 2-->
+                    <article class="swiper-slide product-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+                        <img src="./images/s2new1.jpg" alt="کیف پول چرمی" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">چرم یلسان</p>
+                            <p class="product-name">کیف پول چرمی</p>
+
+                            <div class="price-row">
+                                <del>۶,۵۰۰,۰۰۰</del>
+                                <span class="discount-badge">٪۱۵</span>
+                                <strong>
+                                    ۵,۵۲۵,۰۰۰
+                                    <small>تومان</small>
+                                </strong>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!--product 3-->
+                    <article class="swiper-slide product-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+                        <img src="./images/section2-3.jpg" alt="عینک آفتابی" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">البرت وگ</p>
+                            <p class="product-name">عینک آفتابی زنانه</p>
+
+                            <div class="price-row">
+                                <del>۸,۹۰۰,۰۰۰</del>
+                                <span class="discount-badge">٪۳۰</span>
+                                <strong>
+                                    ۶,۲۳۰,۰۰۰
+                                    <small>تومان</small>
+                                </strong>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!--  product 4-->
+                    <article class="swiper-slide product-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+                        <img src="./images/s2new2.jpg" alt="کیف دوشی زنانه" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">چرم مشهد</p>
+                            <p class="product-name">کیف دوشی زنانه</p>
+
+                            <div class="price-row">
+                                <del>۹,۰۰۰,۰۰۰</del>
+                                <span class="discount-badge">٪۱۰</span>
+                                <strong>
+                                    ۸,۱۰۰,۰۰۰
+                                    <small>تومان</small>
+                                </strong>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- product 5-->
+                    <article class="swiper-slide product-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+                        <img src="./images/section2-5.jpg" alt="کیف کمری" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">بیورا</p>
+                            <p class="product-name">کیف کمری</p>
+
+                            <div class="price-row">
+                                <del>۷,۲۰۰,۰۰۰</del>
+                                <span class="discount-badge">٪۲۵</span>
+                                <strong>
+                                    ۵,۴۰۰,۰۰۰
+                                    <small>تومان</small>
+                                </strong>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- product 6-->
+                    <article class="swiper-slide product-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+                        <img src="./images/section2-6.jpg" alt="کیف دستی" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">بیورا</p>
+                            <p class="product-name">کیف دستی زنانه</p>
+
+                            <div class="price-row">
+                                <del>۱۵,۰۰۰,۰۰۰</del>
+                                <span class="discount-badge">٪۱۸</span>
+                                <strong>
+                                    ۱۲,۳۰۰,۰۰۰
+                                    <small>تومان</small>
+                                </strong>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- product 7 -->
+                    <article class="swiper-slide product-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+                        <img src="./images/section2-7.jpg" alt="کیف کوچک زنانه" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">نوین چرم</p>
+                            <p class="product-name">کیف کوچک زنانه</p>
+
+                            <div class="price-row">
+                                <del>۵,۴۰۰,۰۰۰</del>
+                                <span class="discount-badge">٪۱۲</span>
+                                <strong>
+                                    ۴,۷۵۲,۰۰۰
+                                    <small>تومان</small>
+                                </strong>
+                            </div>
+                        </div>
+
+                    </article>
+                </div>
+
+                <!-- product slider controls-->
+                <button class="round-arrow deals-next" type="button" aria-label="محصولات بعدی">‹</button>
+                ‹
+                <button class="round-arrow deals-prev" type="button" aria-label="محصولات قبلی">›</button>
+
+            </div>
+
+        </section>
+
+        <!-- 3 section , دسته‌بندی‌های دایره‌ای-->
+        <section class="category-section section-shell" aria-label="دسته‌بندی‌های منتخب">
+            <div class="swiper category-swiper">
+
+                <div class="swiper-wrapper">
+
+                    <!-- 1 category-->
+                    <a href="#" class="swiper-slide category-item">
+                        <img src="./images/section3-6.jpg" alt="کیف">
+                        <span>کیف</span>
+                    </a>
+
+                    <!--  2 category-->
+                    <a href="#" class="swiper-slide category-item">
+                        <img src="./images/section3-5.jpg" alt="بوت و نیم‌بوت">
+                        <span>بوت و نیم‌بوت</span>
+                    </a>
+
+                    <!--  3 category-->
+                    <a href="#" class="swiper-slide category-item">
+                        <img src="./images/section3-4.jpg" alt="پلیور و بافت">
+                        <span>پلیور و بافت</span>
+                    </a>
+
+                    <!-- 4 category-->
+                    <a href="#" class="swiper-slide category-item">
+                        <img src="./images/sectin3-3.jpg" alt="ساعت">
+                        <span>ساعت</span>
+                    </a>
+
+                    <!--  5 category-->
+                    <a href="#" class="swiper-slide category-item">
+                        <img src="./images/section3-2.jpg" alt="شلوار">
+                        <span>شلوار</span>
+                    </a>
+
+                    <!--  6 category-->
+                    <a href="#" class="swiper-slide category-item">
+                        <img src="./images/section3-1.jpg" alt="کاپشن و پالتو">
+                        <span>کاپشن و پالتو</span>
+                    </a>
+
+                    <!--  7 category-->
+                    <a href="#" class="swiper-slide category-item">
+                        <img src="./images/section3-8.webp" alt="طلا">
+                        <span>طلا</span>
+                    </a>
+                </div>
+
+                <!-- categories navigation arrow -->
+                <button class="round-arrow category-next" type="button" aria-label="دسته بعدی">‹</button>
+
+                <button class="round-arrow category-prev" type="button" aria-label="دسته قبلی">›</button>
+
+            </div>
+
+        </section>
+        <!--   section 4:اکسسوری-->
+
+        <section class="accessory-section section-shell">
+
+            <div class="section-heading">
+
+                <h2>اکسسوری</h2>
+
+                <a href="#" class="view-all">
+                    مشاهده همه
+                    <span aria-hidden="true">‹</span>
+                </a>
+
+            </div>
+
+            <div class="swiper product-swiper accessory-swiper">
+
+                <div class="swiper-wrapper">
+
+                    <!-- bracelet-->
+                    <article class="swiper-slide product-card simple-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+
+                        <img src="./images/section4-1.jpg" alt="دستبند" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">زیورآلات</p>
+                            <p class="product-name">دستبند زنانه</p>
+                            <strong> قیمت محصول: 60.800.000 <small>تومان</small></strong>
+                        </div>
+
+                    </article>
+
+                    <!-- آویز -->
+                    <article class="swiper-slide product-card simple-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+
+                        <img src="./images/section4-2.jpg" alt="آویز" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">زیورآلات</p>
+                            <p class="product-name">آویز ظریف</p>
+                            <strong> قیمت محصول : 49.677.899<small>تومان</small></strong>
+                        </div>
+
+                    </article>
+
+                    <!-- گردنبند -->
+                    <article class="swiper-slide product-card simple-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+
+                        <img src="./images/section4-3.jpg" alt="گردنبند" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">زیورآلات</p>
+                            <p class="product-name">گردنبند زنانه</p>
+                            <strong> قیمت محصول : 37.038.555<small>تومان</small></strong>
+                        </div>
+
+                    </article>
+
+                    <!-- گوشواره -->
+                    <article class="swiper-slide product-card simple-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+
+                        <img src="./images/section4-4.jpg" alt="گوشواره" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">زیورآلات</p>
+                            <p class="product-name">گوشواره</p>
+                            <strong> قیمت محصول : 82.888.999 <small>تومان</small></strong>
+                        </div>
+
+                    </article>
+
+                    <!-- انگشتر -->
+                    <article class="swiper-slide product-card simple-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+
+                        <img src="./images/section4-6.jpg" alt="انگشتر" class="product-image">
+                        <div class="product-info">
+                            <p class="product-brand">زیورآلات</p>
+                            <p class="product-name">انگشتر</p>
+                            <strong> قیمت محصول : 24.897.655 <small>تومان</small></strong>
+                        </div>
+
+                    </article>
+
+                    <!-- ساعت -->
+                    <article class="swiper-slide product-card simple-card">
+
+                        <button class="favorite-button" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i
+                                class="fa-regular fa-heart"></i></button>
+
+                        <img src="./images/section4-5.jpg" alt="ساعت مچی" class="product-image">
+
+                        <div class="product-info">
+                            <p class="product-brand">اکسسوری</p>
+                            <p class="product-name">ساعت مچی</p>
+                            <strong> قیمت محصول : 70.655.899 <small>تومان</small></strong>
+                        </div>
+
+                    </article>
+                </div>
+                <!-- slider accessory arrow-->
+                <button class="round-arrow accessory-next" type="button" aria-label="محصولات بعدی">‹</button>
+
+                <button class="round-arrow accessory-prev" type="button" aria-label="محصولات قبلی">›</button>
+            </div>
+
+        </section>
+        <!-- section 5: برندهای منتخب-->
+
+        <section class="brands-section section-shell">
+
+            <h2 class="section-title">برندهای منتخب</h2>
+
+            <div class="swiper brands-swiper">
+
+                <div class="swiper-wrapper">
+
+                    <!-- barnd 1-->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/s5-1.webp" برند اول">
+                    </div>
+
+                    <!-- barnd 2-->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/s5-2.jpg" alt="برند دوم">
+                    </div>
+
+                    <!-- barnd 3-->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/s5-3.webp" alt="برند سوم">
+                    </div>
+
+                    <!-- barnd 4-->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/s5-4.webp" alt="برند چهارم">
+                    </div>
+
+                    <!-- barnd 5-->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/s5-6.jpg" alt="برند پنجم">
+                    </div>
+
+                    <!-- barnd 6-->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/s5-6.webp" alt="برند ششم">
+                    </div>
+
+                    <!-- barnd 7-->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/s5-7.webp" alt="برند هفتم">
+                    </div>
+
+                    <!-- brand 8 -->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/section5-8.webp" alt="برند هشتم">
+                    </div>
+
+                    <!-- brand 9 -->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/section5-9.webp" alt="برند نهم">
+                    </div>
+
+                    <!--brand 10 -->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/section5-10.jpg" alt="برند دهم">
+                    </div>
+
+                    <!--brand 11 -->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/section5-11.webp" alt="برند یازدهم">
+                    </div>
+
+                    <!-- brand 12 -->
+                    <div class="swiper-slide brand-item">
+                        <img src="./images/section5-12.webp" alt="برند دوازدهم">
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Section 6: Featured outfit with the main image on the right and product details on the left. -->
+        <section class="style-feature section-shell">
+
+            <h2 class="section-title">
+                استایل مهسا حجازی‌فر عزیز
+            </h2>
+
+
+            <div class="feature-layout">
+
+                <!-- Product thumbnails and details are displayed on the left. -->
+                <div class="feature-details">
+
+                    <!-- small product img-->
+                    <div class="feature-thumbnails">
+
+                        <img src="./images/s6boot2.jpg" alt="محصول اول استایل">
+
+                        <img src="./images/s6bag.jpg" alt="محصول دوم استایل">
+
+                        <img src="./images/s6foter.jpg" alt="محصول سوم استایل">
+
+                        <img src="./images/s6hand.jpg" alt="محصول چهارم استایل">
+
+                        <img src="./images/s6cloth.jpg" alt="محصول پنجم استایل">
+
+                    </div>
+
+                    <!-- view all product-->
+                    <a href="#" class="all-products-link">
+                        ‹ مشاهده کامل محصولات
+                    </a>
+
+                    <!--chosen product info-->
+                    <div class="feature-product-copy">
+
+                        <h3>چرم مشهد</h3>
+
+                        <p>
+                            بوت زنانه چرم مشهد مدل J2735-001
+                        </p>
+
+                        <!-- امتیاز -->
+                        <p class="rating">
+                            ۴.۵
+                            <span>★</span>
+                        </p>
+
+                        <!-- Current price, previous price and discount badge. -->
+                        <div class="feature-price-row">
+                            <span class="feature-discount">٪۳۰</span>
+                            <del>۵۱,۲۹۸,۸۰۰</del>
+                            <strong class="feature-price">
+                                ۳۵,۹۰۸,۱۶۰
+                                <small>تومان</small>
+                            </strong>
+                        </div>
+
+                        <!-- رنگ و اندازه -->
+                        <p class="feature-options">
+                            رنگ: زرشکی
+                            <span>•</span>
+                            اندازه: ۳۶
+                        </p>
+
+                        <!-- انتخاب سایز -->
+                        <div class="size-options">
+
+                            <button type="button">۳۶</button>
+
+                            <button type="button">۳۷</button>
+
+                            <button type="button" class="selected">۳۸</button>
+
+                        </div>
+
+                        <!-- Product purchase and favorite actions. -->
+                        <div class="feature-actions">
+                            <button class="add-to-cart" type="button">
+                                افزودن به سبد خرید
+                            </button>
+                            <button class="favorite-button favorite-btn" type="button" aria-label="افزودن به علاقه‌مندی‌ها">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Main outfit image is displayed on the right. -->
+                <div class="feature-image-wrap">
+
+                    <img src="./images/s6mahsaa2.webp" alt="استایل مهسا حجازی‌فر" class="feature-image">
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    <!-- Swiper JavaScript -->
+ <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
