@@ -12,7 +12,7 @@ body {
 /* محدوده اصلی پروژه؛ وسط صفحه */
 .jabe1 {
     width: min(1080px, calc(100% - 40px));
-    margin: 100px auto 50px;
+    margin: 100px auto 20px;
     position: relative;
 }
 
@@ -136,6 +136,7 @@ body {
 /* پنل مرتب سازی: باکس کوچک و اسکرول داخلی */
 .sortlist1 {
     display: block;
+    column-gap: 10px;
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
@@ -164,16 +165,16 @@ body {
 .sort-radio1 {
     margin: 7px 0 7px 7px;
     accent-color: #333;
-    vertical-align: middle;
+   
 }
 
 .sort-option1 {
     display: inline-block;
     width: calc(100% - 28px);
-    padding: 5px 0;
+    padding: 3px 0;
     color: #444;
     font-size: 12px;
-    line-height: 1.8;
+    line-height: 1.5;
     vertical-align: middle;
     cursor: pointer;
 }
@@ -219,6 +220,7 @@ body {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
+    
 }
 
 /* خود پنل قیمت */
@@ -229,6 +231,7 @@ body {
     right: 0;
     width: 300px;
     background: #fff;
+    
 }
 
 .price-range {
@@ -239,6 +242,7 @@ body {
     border-bottom: 0;
     box-shadow: 0 4px 12px rgba(0,0,0,.10);
     direction: ltr;
+    z-index: 10px;
 }
 
 .price-range::before {
@@ -380,7 +384,7 @@ body {
     border: 0;
     outline: 0;
     background: transparent;
-    font-family: inherit;
+    
     font-size: 13px;
     text-align: right;
 }
@@ -399,7 +403,7 @@ body {
 }
 
 .branditem1 {
-    min-height: 42px;
+    min-height: 20px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -428,12 +432,12 @@ body {
 }
 
 .branditem1 input {
-    width: 15px;
-    height: 15px;
+    
     margin: 0;
     accent-color: #333;
     cursor: pointer;
     flex: 0 0 auto;
+    font-size: 13px;
 }
 
 
@@ -566,4 +570,541 @@ body {
     transform: translateX(-14px);
 }
 
+
+
+
+.category1 {
+    position: relative;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 11px;
+    border: 1px solid #ddd;
+    font-size: 12px;
+    
+    height: 38px;
+    
+}
+
+.categorybox1 {
+    position: absolute;
+    top: calc(100% + 3px);
+
+    right: 0;
+    left: auto;
+
+    width: 320px;
+    height: 317px;
+    box-sizing: border-box;
+    padding: 12px;
+
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+
+    transition: opacity .15s ease;
+}
+
+.category1:hover .categorybox1,
+.category1:focus-within .categorybox1 {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.categorybox1 .search1 {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.categorylist1 {
+    height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 5px;
+}
+.bcategoryitem1{
+    display: flex;
+    gap:2px ;
+
+}
+
+.categorytitle1 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+/* روش های ارسال */
+
+.ersal1 {
+    position: relative;
+    width: 145px;
+    flex: 0 0 auto;
+    z-index: 6;
+}
+
+.ersaltitle1 {
+    width: 100%;
+    min-height: 38px;
+    padding: 0 11px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #222;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* پنل بازشونده */
+
+.ersallist1 {
+    position: absolute;
+    top: calc(100% + 3px);
+    right: 0;
+
+    width: 240px;
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    background: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 14px rgba(0,0,0,.12);
+
+    z-index: 40;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity .15s ease;
+}
+
+/* باز شدن منو */
+
+.ersal1:hover .ersallist1,
+.ersal1:focus-within .ersallist1 {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* گزینه های ارسال */
+
+.ersal-option1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.ersal-option1 input {
+    margin: 0;
+    accent-color: #333;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.ersal-option1 img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex: 0 0 28px;
+}
+
+.ersal-option1 span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ersal-option1 small {
+    color: #888;
+    font-size: 10px;
+}
+
+
+/* بخش محصولات */
+.mahsolat {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: start;
+    max-width: min(1080px, calc(100% - 40px));
+    margin: 4px auto 0;
+    gap: 20px;
+}
+
+/* کارت محصول و لینک */
+.mahsolat .boxmahsol {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    position: relative;
+}
+
+/* قسمت عکس */
+.mahsolat .image-box {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    overflow: visible;
+    z-index: 1;
+}
+
+/* قلب */
+.mahsolat .favorite {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 10;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: black;
+}
+
+/* اسلایدر */
+.mahsolat swiper-container {
+    display: block;
+    width: 100%;
+    height: 100%;
+    --swiper-navigation-color: #222;
+    --swiper-navigation-size: 20px;
+    --swiper-pagination-color: #222;
+}
+
+/* اسلاید */
+.mahsolat swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+/* عکس اصلی */
+.mahsolat swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+/* فلش ها */
+.mahsolat swiper-container::part(button-prev),
+.mahsolat swiper-container::part(button-next) {
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.mahsolat .boxmahsol:hover swiper-container::part(button-prev),
+.mahsolat .boxmahsol:hover swiper-container::part(button-next) {
+    opacity: 1;
+}
+
+/* نقطه های اسلایدر */
+.mahsolat swiper-container::part(pagination) {
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.mahsolat .boxmahsol:hover swiper-container::part(pagination) {
+    opacity: 1;
+}
+
+/* اطلاعات اضافه زیر عکس */
+.mahsolat .extra-info {
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: height .3s ease, opacity .3s ease;
+    background: white;
+}
+
+/* نمایش اطلاعات هنگام هاور */
+.mahsolat .boxmahsol:hover .extra-info {
+    height: 85px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* سایزها */
+.mahsolat .size-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 3px;
+}
+
+.mahsolat .size-list span {
+    font-size: 12px;
+    color: #333;
+}
+
+/* تصاویر کوچک */
+.mahsolat .small-images {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px 5px;
+}
+
+.mahsolat .small-images img {
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: transform .2s ease;
+}
+
+.mahsolat .small-images img:hover {
+    transform: scale(.90);
+}
+
+/* اطلاعات محصول */
+.mahsolat .textss {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 8px;
+    overflow: hidden;
+    background: white;
+    
+    min-height: 145px;
+    box-sizing: border-box;
+}
+
+/* نام فروشگاه و عنوان */
+.mahsolat .product-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* برند */
+.mahsolat .brand {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: #111;
+}
+
+/* عنوان محصول */
+.mahsolat .product-title {
+    min-width: 0;
+    flex: 1;
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* موجودی */
+.mahsolat .mojodi {
+    font-size: 12px;
+    color: darkred;
+}
+
+/* قیمت و تخفیف */
+.mahsolat .adadha {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    direction: ltr;
+    gap: 8px;
+}
+
+/* درصد تخفیف */
+.mahsolat .adad {
+    padding: 3px 6px;
+    background: darkred;
+    color: white;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+/* قیمت قبلی */
+.mahsolat .old-price {
+    color: #aaa;
+    font-size: 12px;
+    text-decoration: line-through;
+}
+
+/* قیمت جدید */
+.mahsolat .gheymat {
+    direction: ltr;
+    text-align: left;
+    color: #111;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.mahsolat .gheymat span {
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.mahsolat .image-box {
+    height: 380px;
+    transition: height .3s ease;
+}
+
+.mahsolat .boxmahsol:hover .image-box {
+    height: 465px;
+}
+
+.mahsolat swiper-container {
+    height: 380px;
+}
+
+.mojodii{
+    display: flex;
+    
+}
+.mojodii i{
+    color: #000000;
+    font-size: 12px;
+}
+
+
+
+/* بخش اسلایدر عکس‌های کوچک */
+.mahsolat .small-images {
+    width: 100%;
+    height: 45px;
+    padding: 5px 10px 5px;
+    overflow: hidden;
+    direction: rtl;
+}
+
+/* اسلایدر مستقل عکس‌های کوچک */
+.mahsolat .smallSwiper {
+    display: block;
+    width: 100%;
+    height: 40px;
+    --swiper-navigation-color: #222;
+    --swiper-navigation-size: 13px;
+}
+
+/* اندازه هر اسلاید کوچک */
+.mahsolat .smallSwiper swiper-slide {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* عکس داخل اسلاید کوچک */
+.mahsolat .smallSwiper swiper-slide img {
+    display: block;
+    width: 35px;
+    height: 35px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    cursor: grab;
+    transition: transform .2s ease;
+}
+
+.mahsolat .smallSwiper swiper-slide img:hover {
+    transform: scale(.90);
+}
+
+/* فلش‌های اسلایدر کوچک */
+.mahsolat .smallSwiper::part(button-prev),
+.mahsolat .smallSwiper::part(button-next) {
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.mahsolat .boxmahsol:hover .smallSwiper::part(button-prev),
+.mahsolat .boxmahsol:hover .smallSwiper::part(button-next) {
+    opacity: 1;
+}
+
+.mahsolat .boxmahsol:hover {
+    z-index: 50;
+}
+
+.mahsolat .image-box {
+    height: 380px;
+    position: relative;
+    overflow: visible;
+    transition: height .3s ease, margin .3s ease;
+}
+
+.mahsolat .boxmahsol:hover .image-box {
+    height: 460px;
+    margin-top: -20px;
+    margin-bottom: -5px;
+}
+
+.description-section {
+    max-width: 1150px;
+    margin: 40px auto;
+    direction: rtl;
+    text-align: right;
+}
+
+.description-content {
+    max-height: 165px;
+    overflow: hidden;
+    transition: max-height .5s ease;
+}
+
+.description-content.expanded {
+    max-height: 3000px;
+}
+
+.description-btn {
+    display: flex;
+    gap: 5px;
+    margin: 15px 0 0 auto;
+    padding: 9px 18px;
+    border: none;
+    background: #fff0f0;
+    color: darkred;
+    font-size: 13px;
+    cursor: pointer;
+}
 
