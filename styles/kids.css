@@ -56,7 +56,7 @@ body {
 }
 
 .dastebox1 {
-    width: 110px;
+    width: auto;
     min-height: 74px;
     padding: 7px 9px;
     display: flex;
@@ -71,9 +71,6 @@ body {
     transition: background .2s ease;
 }
 
-.dastebox1:hover {
-    background: #eef0f3;
-}
 
 .aks1 {
     width: 48px;
