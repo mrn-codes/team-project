@@ -219,115 +219,169 @@ body {
 }
 
 /* خود پنل قیمت */
-.price-range,
-.range-labels,
-.boxs {
-    position: absolute;
-    right: 0;
-    width: 300px;
-    background: #fff;
+
+.price-filter {
+    position: relative;
     
+    direction: rtl;
+    z-index: 20;
 }
+
+
+
+.price-button {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 9px 20px;
+    cursor: pointer;
+   
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* پنجره سفید */
+
+.price-dropdown {
+    position: absolute;
+    top: calc(100% + 3px);
+    right: 0;
+
+    width: 350px;
+    background: white;
+    padding: 18px 15px;
+
+    
+    border: 1px solid #eee;
+
+    z-index: 100;
+    display: none;
+}
+
+.price-dropdown.active {
+    display: block;
+}
+
+/* محدوده اسلایدر */
 
 .price-range {
-    top: 41px;
-    height: 48px;
-    padding: 12px 14px 0;
-    border: 1px solid #eee;
-    border-bottom: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+    position: relative;
+    height: 25px;
     direction: ltr;
-    z-index: 10px;
 }
 
-.price-range::before {
-    content: "";
+/* خط اسلایدر */
+
+.range-track {
     position: absolute;
-    left: 14px;
-    right: 14px;
-    top: 22px;
-    height: 4px;
-    border-radius: 4px;
-    background: #dedede;
+    top: 10px;
+    left: 0;
+    right: 0;
+
+    height: 2px;
+    border-radius: 1px;
+
+    background:black
+        
 }
+
+/* دو ورودی */
 
 .price-range input[type="range"] {
     position: absolute;
-    left: 14px;
-    top: 12px;
-    width: calc(100% - 28px);
-    height: 22px;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 25px;
+
     margin: 0;
     padding: 0;
+
     background: none;
     appearance: none;
     -webkit-appearance: none;
+
     pointer-events: none;
 }
 
-.price-range input[type="range"]::-webkit-slider-runnable-track {
-    height: 4px;
-    background: transparent;
-}
 
-.price-range input[type="range"]::-moz-range-track {
-    height: 4px;
-    background: transparent;
-}
+/* دایره‌های مشکی */
 
 .price-range input[type="range"]::-webkit-slider-thumb {
-    width: 15px;
-    height: 15px;
-    margin-top: -5px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: #000000;
-    
     appearance: none;
     -webkit-appearance: none;
-    pointer-events: auto;
+
+    width: 15px;
+    height: 15px;
+
+    border-radius: 50%;
+    background: #000;
+    border: none;
+
     cursor: pointer;
+    pointer-events: auto;
 }
 
 .price-range input[type="range"]::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
-    border: 2px solid #fff;
+    width: 25px;
+    height: 25px;
+
     border-radius: 50%;
-    background: #000000;
-    
-    pointer-events: auto;
+    background: #000;
+    border: none;
+
     cursor: pointer;
+    pointer-events: auto;
 }
+
+/* کمترین و بیشترین */
 
 .range-labels {
-    top: 89px;
     display: flex;
     justify-content: space-between;
-    padding: 7px 14px 0;
-    color: #000000;
-    font-size: 11px;
-    border-left: 1px solid #eee;
-    border-right: 1px solid #eee;
+
+    margin-top: 12px;
+    margin-bottom: 15px;
+
+    font-size: 14px;
 }
 
-.boxs {
-    top: 115px;
+/* دو کادر قیمت */
+
+.price-boxes {
     display: flex;
     justify-content: space-between;
-    padding: 9px 14px 12px;
-    color: #000000;
-    font-size: 11px;
-    border: 1px solid #eee;
-    border-top: 0;
-    ;
+    gap: 15px;
+    direction: ltr;
 }
 
-.boxleft,
-.boxright {
+.price-box {
+    flex: 1;
+
+    min-height: 45px;
+    border: 1px solid #ccc;
+
     display: flex;
-    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 13px;
+    white-space: nowrap;
 }
+
+.price-box strong {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.price-box span {
+    font-weight: bold;
+}
+
+
 
 /* برند */
 .brand1 {
