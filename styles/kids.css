@@ -11,8 +11,8 @@ body {
 
 /* محدوده اصلی پروژه؛ وسط صفحه */
 .jabe1 {
-    width: min(1080px, calc(100% - 40px));
-    margin: 100px auto 20px;
+    width: min(1300px, calc(100% - 40px));
+    margin: 120px auto 20px;
     position: relative;
 }
 
@@ -24,7 +24,7 @@ body {
     gap: 12px;
     margin: 0 0 24px;
     color: #aaa;
-    font-size: 12px;
+    font-size: 18px;
 }
 
 .masir-link1 {
@@ -35,7 +35,7 @@ body {
 
 
 .masir-sep1 {
-    color: #c8c8c8;
+    color: #625c5c;
 }
 
 .onvan1 {
@@ -56,7 +56,7 @@ body {
 }
 
 .dastebox1 {
-    width: auto;
+    width: 110px;
     min-height: 74px;
     padding: 7px 9px;
     display: flex;
@@ -66,7 +66,7 @@ body {
     background: #f7f8fa;
     color: #222;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 16px;
     white-space: nowrap;
     transition: background .2s ease;
 }
@@ -120,14 +120,12 @@ body {
     border: 1px solid #ddd;
     background: #fff;
     color: #222;
-    font-size: 12px;
+    font-size: 15px;
     white-space: nowrap;
     cursor: pointer;
 }
 
-.sort1 {
-    width: 70px;
-}
+
 
 .sorttitle1 {
     width: 100%;
@@ -458,7 +456,7 @@ body {
     border: 1px solid #ddd;
     background: #fff;
     color: #222;
-    font-size: 12px;
+    font-size: 15px;
     white-space: nowrap;
     cursor: pointer;
 }
@@ -522,8 +520,9 @@ body {
     width: auto;
     padding: 8px 12px;
     border: 1px solid #ddd;
-    font-size: 12px;
+    font-size: 15px;
     height: 38px;
+    cursor: pointer;
 }
 
 .switch {
@@ -581,7 +580,7 @@ body {
     justify-content: center;
     padding: 0 11px;
     border: 1px solid #ddd;
-    font-size: 12px;
+    font-size: 15px;
     
     height: 38px;
     
@@ -655,19 +654,19 @@ body {
 .ersaltitle1 {
     width: 100%;
     min-height: 38px;
-    padding: 0 11px;
+    padding: 0 8px;
     box-sizing: border-box;
 
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 8px;
 
     border: 1px solid #ddd;
     background: #fff;
     color: #222;
-    font-size: 12px;
+    font-size: 15px;
     white-space: nowrap;
     cursor: pointer;
 }
@@ -751,7 +750,7 @@ body {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: start;
-    max-width: min(1080px, calc(100% - 40px));
+    max-width: min(1300px, calc(100% - 40px));
     margin: 4px auto 0;
     gap: 20px;
 }
@@ -1080,7 +1079,7 @@ body {
 }
 
 .description-section {
-    max-width: 1150px;
+    max-width: 1300px;
     margin: 40px auto;
     direction: rtl;
     text-align: right;
