@@ -150,8 +150,7 @@ body {
     transition: opacity .15s ease;
 }
 
-.sort1:hover .sortlist1,
-.sort1:focus-within .sortlist1 {
+.sort1.active .sortlist1 {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
@@ -198,25 +197,7 @@ body {
     display: block;
 }
 
-.gheymat1 > .price-range,
-.gheymat1 > .range-labels,
-.gheymat1 > .boxs {
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-}
 
-.gheymat1:hover > .price-range,
-.gheymat1:hover > .range-labels,
-.gheymat1:hover > .boxs,
-.gheymat1:focus-within > .price-range,
-.gheymat1:focus-within > .range-labels,
-.gheymat1:focus-within > .boxs {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    
-}
 
 /* خود پنل قیمت */
 
@@ -240,6 +221,10 @@ body {
     align-items: center;
     gap: 10px;
 }
+.price-button:hover{
+    background-color: #a5a3a3;
+}
+
 
 /* پنجره سفید */
 
@@ -408,8 +393,7 @@ body {
     transition: opacity .15s ease;
 }
 
-.brand1:hover .brandbox1,
-.brand1:focus-within .brandbox1 {
+.brand1.active .brandbox1 {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
@@ -528,8 +512,7 @@ body {
     transition: opacity .15s ease;
 }
 
-.coler:hover .colerbox1,
-.coler:focus-within .colerbox1 {
+.coler.active .colerbox1 {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
@@ -662,8 +645,7 @@ body {
     transition: opacity .15s ease;
 }
 
-.category1:hover .categorybox1,
-.category1:focus-within .categorybox1 {
+.category1.active .categorybox1 {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
@@ -752,8 +734,7 @@ body {
 
 /* باز شدن منو */
 
-.ersal1:hover .ersallist1,
-.ersal1:focus-within .ersallist1 {
+.ersal1.active .ersallist1 {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
