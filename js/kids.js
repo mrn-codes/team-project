@@ -369,3 +369,37 @@ discountSwitch.addEventListener("change", filterProducts);
 updatePrice();
 filterProducts();
 
+
+// تغییر عکس اصلی با کلیک روی عکس کوچک
+
+const smallImages = document.querySelectorAll(
+    ".boxmahsol .small-images img"
+);
+
+smallImages.forEach((smallImage) => {
+
+    smallImage.addEventListener("click", (e) => {
+
+        e.preventDefault();
+
+        // پیدا کردن کارت محصول مربوط به عکس کوچک
+        const product = smallImage.closest(".boxmahsol");
+
+        // پیدا کردن اسلایدر عکس اصلی همان محصول
+        const mainSwiper = product.querySelector(".mySwiper");
+
+        // گرفتن اسلاید فعال
+        const swiper = mainSwiper.swiper;
+
+        const activeSlide = swiper.slides[swiper.activeIndex];
+
+        // پیدا کردن عکس داخل اسلاید فعال
+        const mainImage = activeSlide.querySelector("img");
+
+        // جایگزین کردن عکس اصلی با عکس کوچک
+        mainImage.src = smallImage.src;
+
+    });
+
+});
+
