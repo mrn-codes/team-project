@@ -402,4 +402,16 @@ smallImages.forEach((smallImage) => {
     });
 
 });
+// قلب پر رنگ شه
+const hearts = document.querySelectorAll(".favorite");
+
+hearts.forEach((heart) => {
+    heart.onclick = () => {
+        const icon = heart.querySelector("i");
+
+        icon.classList.toggle("fa-regular");
+        icon.classList.toggle("fa-solid");
+    };
+});
+
 

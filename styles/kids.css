@@ -653,6 +653,9 @@ body {
     font-size: 20px;
     color: black;
 }
+.favorite.active i {
+    color: black;
+}
 
 /* اسلایدر عکس اصلی */
 .mahsolat swiper-container {
