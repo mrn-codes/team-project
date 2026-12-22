@@ -1,0 +1,221 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Vazirmatn, Tahoma, sans-serif;
+    color: #222;
+    background: #fff;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: 18px 8%;
+    border-bottom: 1px solid #eee;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 50px;
+    max-width: 1280px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+aside {
+    border: 1px solid #ddd;
+    padding: 18px;
+    align-self: start;
+}
+
+.user {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.user h2 {
+    font-size: 18px;
+}
+
+.user p {
+    color: #777;
+}
+
+.plain {
+    border: 0;
+    background: none;
+}
+
+.wallet {
+    background: #16161c;
+    color: #fff;
+    border-radius: 16px 16px 0 0;
+    padding: 20px;
+}
+
+.wallet div {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.wallet button {
+    border: 0;
+    background: none;
+    color: #fff;
+}
+
+nav button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 10px;
+    border: 0;
+    background: none;
+    text-align: right;
+}
+
+nav button:hover,
+nav button.active {
+    background: #f3f3f3;
+}
+
+nav button.active {
+    font-weight: 700;
+}
+.empty-address {
+  padding: 64px 16px;
+  text-align: center;
+}
+
+.empty-address p {
+  margin: 0 0 32px;
+  font-size: 20px;
+}
+
+.add-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 36px;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-address:hover {
+  opacity: 0.85;
+}
+
+.add-address svg {
+  width: 24px;
+  height: 24px;
+}
+
+nav svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: #222;
+    stroke-width: 1.7;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 28px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.tabs button {
+    border: 0;
+    background: #eee;
+    color: #777;
+    padding: 10px 18px;
+}
+
+.tabs button.active {
+    background: #16161c;
+    color: #fff;
+}
+
+.empty {
+    text-align: center;
+    padding: 90px 0;
+}
+
+.empty svg {
+    width: 130px;
+    height: 130px;
+    fill: none;
+    stroke: #e8416b;
+    stroke-width: 1;
+    margin-bottom: 24px;
+}
+
+.dark {
+    background: #16161c;
+    color: #fff;
+    border: 0;
+    padding: 12px 45px;
+    margin-top: 24px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    padding: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+label {
+    display: block;
+}
+
+input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+@media (max-width: 800px) {
+    .layout,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        gap: 16px;
+    }
+}

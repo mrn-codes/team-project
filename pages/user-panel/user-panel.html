@@ -1,12 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../../styles/user-panel.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حساب کاربری | مُدینو</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+  <div class="layout">
+    <aside>
+      <div class="user">
+        <div><h2>سلام محمد مهدی جان!</h2><p>۰۹۰۲۷۳۱۵۹۲۸</p></div>
+        <button class="plain" data-go="info">ویرایش</button>
+      </div>
+      <div class="wallet">
+        <span>موجودی کیف پول</span>
+        <div><b id="balance">۰ تومان</b><button id="charge">+ افزایش</button></div>
+      </div>
+      <nav id="menu"></nav>
+    </aside>
+    <main id="page"></main>
+  </div>
+
+  <template id="address-box">
+    <div class="empty-address">
+      <p>سفارش‌هایتان را کجا بفرستیم؟</p>
+      <button type="button" class="add-address">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s-8-6.5-8-12a8 8 0 0 1 16 0c0 5.5-8 12-8 12z"/>
+          <path d="M12 7v6M9 10h6"/>
+        </svg>
+        ثبت آدرس جدید
+      </button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+  <script>
+    const pageBox = document.getElementById('page');
+    const addressTemplate = document.getElementById('address-box');
+
+    function showAddressBox() {
+      const title = pageBox.querySelector('h1, h2, h3');
+      const isAddressPage = title &&
+        title.textContent.replace(/[\s\u200c]/g, '') === 'آدرسها';
+
+      if (isAddressPage && !pageBox.querySelector('.empty-address')) {
+        pageBox.append(addressTemplate.content.cloneNode(true));
+      }
+    }
+
+    new MutationObserver(showAddressBox)
+      .observe(pageBox, { childList: true, subtree: true });
+    showAddressBox();
+  </script>
 </body>
 </html>
