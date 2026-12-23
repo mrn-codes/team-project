@@ -936,3 +936,31 @@ body {
     cursor: pointer;
     flex-shrink: 0;
 }
+/* دکمه‌های پایین کادر فیلتر */
+.filter-footer {
+    display: none;
+    gap: 8px;
+    padding: 12px 0;
+    margin-top: 10px;
+    border-top: 1px solid #eee;
+}
+.filter-footer button {
+    flex: 1;
+    height: 40px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+.filter-footer .show-btn {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+}
+.categorybox1 { height: auto; }
+.ersallist1 { max-height: none; width: 300px; }
+
+.filterha1 { flex-wrap: wrap; }
+.filterha1 > * { white-space: nowrap; }
+.sortlist1, .brandbox1, .colerbox1, .categorybox1, .ersallist1, .price-dropdown { white-space: normal; }

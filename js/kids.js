@@ -259,79 +259,43 @@ const discountSwitch = availableSwitches[1];
 
 // فیلتر محصولات
 
+// اسم گزینه‌هایی که تیک خوردن
+function picked(selector) {
+    return [...document.querySelectorAll(selector + " input:checked")].map(input =>
+        input.parentElement.querySelector(".brandfa1").textContent.trim()
+    );
+}
+
+// آیا کالا با گزینه‌های انتخابی جوره؟
+function matches(value, list) {
+    return list.length === 0 || value.split("|").some(v => list.includes(v));
+}
+
 function filterProducts() {
-
-    let min = Number(minRange.value);
-    let max = Number(maxRange.value);
-
-    let selectedBrands = [];
-
-    brandCheckboxes.forEach((checkbox) => {
-
-        if (checkbox.checked) {
-
-            let brandName = checkbox.nextElementSibling
-                .querySelector(".brandfa1").textContent.trim();
-
-            selectedBrands.push(brandName);
-
-        }
-
-    });
+    const min = Number(minRange.value);
+    const max = Number(maxRange.value);
+    const brands = picked(".branditem1");
+    const colors = picked(".coleritem1");
+    const categories = picked(".bcategoryitem1");
+    const ship = document.querySelectorAll(".ersal-option1 input");
 
     products.forEach((product) => {
+        const price = Number(product.querySelector(".gheymat").textContent.replace("تومان", "").trim());
+        const brand = product.querySelector(".brand").textContent.trim();
+        const stock = product.querySelector(".mojodi");
 
-        let showProduct = true;
+        let show = price >= min && price <= max
+            && matches(brand, brands)
+            && matches(product.dataset.color, colors)
+            && matches(product.dataset.category, categories);
 
-        let priceElement = product.querySelector(".gheymat");
+        if (ship[0].checked && product.dataset.ship !== "fast") show = false;
+        if (ship[1].checked && product.dataset.ship !== "seller") show = false;
+        if (stockSwitch.checked && (!stock || stock.textContent.includes("ناموجود"))) show = false;
+        if (discountSwitch.checked && !product.querySelector(".adad")) show = false;
 
-        let price = Number(
-            priceElement.textContent
-                .replace("تومان", "")
-                .trim()
-        );
-
-        if (price < min || price > max) {
-            showProduct = false;
-        }
-
-        let productBrand = product.querySelector(".brand").textContent.trim();
-
-        if (
-            selectedBrands.length > 0 &&
-            !selectedBrands.includes(productBrand)
-        ) {
-            showProduct = false;
-        }
-
-        if (stockSwitch.checked) {
-
-            let stock = product.querySelector(".mojodi");
-
-            if (!stock || stock.textContent.includes("ناموجود")) {
-                showProduct = false;
-            }
-
-        }
-
-        if (discountSwitch.checked) {
-
-            let discount = product.querySelector(".adad");
-
-            if (!discount) {
-                showProduct = false;
-            }
-
-        }
-
-        if (showProduct) {
-            product.style.display = "";
-        } else {
-            product.style.display = "none";
-        }
-
+        product.style.display = show ? "" : "none";
     });
-
 }
 
 // اعمال فیلتر قیمت
@@ -414,26 +378,149 @@ hearts.forEach((heart) => {
     };
 });
 
-// ضبدر
-function addX(box) {if (box.querySelector(".clear-x")) return;
+// ضبدر و دکمه‌های پایین کادرها
+const sortStart = sortTitle.innerHTML;
+const shippingStart = shippingTitle.innerHTML;
+const filterBar = document.querySelector(".filterha1");
+const emptyText = document.createElement("p");
+emptyText.textContent = "کالایی با این فیلتر پیدا نشد";
+emptyText.style.cssText = "display:none; text-align:center; padding:60px 0; color:#777;";
+document.querySelector(".mahsolat").before(emptyText);
 
-    const x = document.createElement("span");
-    x.className = "clear-x";
-    x.textContent = "×";
-    x.onclick = (e) => {
-        e.preventDefault();
-        location.reload(); // صفحه از اول باز میشه
-    };
-    box.appendChild(x);
+function uncheck(box) {
+    box.querySelectorAll("input:checked").forEach(input => input.checked = false);
 }
 
-document.querySelector(".filterha1").addEventListener("change", (e) => {
-    if (e.target.type === "text") return;
+const filters = [
+    { box: brandMenu, title: brandTitle, panel: ".brandbox1" },
+    { box: colorMenu, title: colorTitle, panel: ".colerbox1" },
+    { box: categoryMenu, title: categoryTitle, panel: ".categorybox1" },
+    { box: shippingMenu, title: shippingTitle, panel: ".ersallist1" },
+    {
+        box: document.querySelector(".price-filter"), title: priceButton, panel: ".price-dropdown",
+        active: () => minRange.value !== minRange.min || maxRange.value !== maxRange.max,
+        reset: () => {
+            minRange.value = minRange.min;
+            maxRange.value = maxRange.max;
+            updatePrice();
+        }
+    }
+];
 
-    const box = e.target.closest(".brand1, .coler, .category1, .ersal1, .price-filter, .available");
-    if (!box) return;
+document.querySelectorAll(".available").forEach(box => filters.push({ box: box, title: box }));
 
-    addX(box.querySelector(".brandtitle1, .colertitle1, .categorytitle1, .ersaltitle1, .price-button") || box);
+filters.forEach(f => {
+    f.active = f.active || (() => f.box.querySelector("input:checked") !== null);
+    f.reset = f.reset || (() => uncheck(f.box));
 });
 
-sortOptions.forEach(o => o.addEventListener("click", () => addX(sortTitle)));
+// دکمه‌ی مشاهده و پاک کردن
+filters.filter(f => f.panel).forEach(f => {
+    const footer = document.createElement("div");
+    footer.className = "filter-footer";
+    footer.innerHTML = `<button type="button" class="show-btn"></button>
+                        <button type="button" class="reset-btn">پاک کردن فیلترها</button>`;
+    f.box.querySelector(f.panel).appendChild(footer);
+    f.footer = footer;
+
+    footer.querySelector(".show-btn").onclick = (e) => {
+        e.stopPropagation();
+        f.box.classList.remove("active");
+        priceDropdown.classList.remove("active");
+    };
+
+    footer.querySelector(".reset-btn").onclick = (e) => {
+        e.stopPropagation();
+        filters.forEach(item => item.reset());
+        refresh();
+    };
+});
+
+function showX(title, active, reset) {
+    let x = title.querySelector(".clear-x");
+    if (!active) {
+        if (x) x.remove();
+        return;
+    }
+    if (x) return;
+
+    x = document.createElement("span");
+    x.className = "clear-x";
+    x.textContent = "×";
+    x.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        reset();
+        refresh();
+    };
+    title.appendChild(x);
+}
+
+function refresh() {
+    // عنوان روش ارسال
+    const chosen = shippingMenu.querySelector("input:checked");
+    shippingTitle.innerHTML = chosen
+        ? `<i class="fa-solid fa-chevron-down"></i> روش های ارسال: ${chosen.parentElement.querySelector("span").firstChild.textContent.trim()}`
+        : shippingStart;
+
+    filterProducts();
+
+    const count = [...products].filter(p => p.style.display !== "none").length;
+    emptyText.style.display = count === 0 ? "block" : "none";
+
+    filters.forEach(f => {
+        const active = f.active();
+        showX(f.title, active, f.reset);
+        if (f.footer) {
+            f.footer.style.display = active ? "flex" : "none";
+            f.footer.querySelector(".show-btn").textContent =
+                `مشاهده ${count.toLocaleString("fa-IR")} محصول`;
+        }
+    });
+}
+
+filterBar.addEventListener("change", refresh);
+filterBar.addEventListener("input", refresh);
+
+// مرتب سازی (منتخب)
+function sortProducts(name) {
+    const price = p => Number(p.querySelector(".gheymat").textContent.replace("تومان", "").trim());
+    const off = p => {
+        const old = p.querySelector(".old-price");
+        return old ? 1 - price(p) / Number(old.textContent) : 0;
+    };
+
+    // هر کدوم عدد بزرگ‌تر بده، جلوتر میاد
+    const scores = {
+        "پربازدیدترین": p => Number(p.dataset.views),
+        "جدیدترین": p => Number(p.dataset.date),
+        "پرفروش ترین": p => Number(p.dataset.sales),
+        "قیمت از کم به زیاد": p => -price(p),
+        "قیمت از زیاد به کم": p => price(p),
+        "بیشترین تخفیف": off,
+        "سریع ترین ارسال": p => p.dataset.ship === "fast" ? 1 : 0,
+        "پیشنهاد خریداران": p => Number(p.dataset.rating)
+    };
+
+    const list = [...products];
+    if (scores[name]) list.sort((a, b) => scores[name](b) - scores[name](a));
+    list.forEach((p, i) => p.style.order = i);
+}
+
+function chooseSort(option) {
+    option.previousElementSibling.checked = true;
+    sortTitle.innerHTML = `<i class="fa-solid fa-chevron-down"></i> ${option.textContent.trim()}`;
+    sortProducts(option.textContent.trim());
+    sortMenu.classList.remove("active");
+    showX(sortTitle, true, () => {
+        uncheck(sortMenu);
+        sortTitle.innerHTML = sortStart;
+        sortProducts("");
+    });
+}
+
+sortOptions.forEach(option => option.addEventListener("click", () => chooseSort(option)));
+sortRadios.forEach(radio => radio.addEventListener("change", () => chooseSort(radio.nextElementSibling)));
+
+refresh();
+
