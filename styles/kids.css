@@ -189,9 +189,7 @@ body {
     align-items: center;
     gap: 10px;
 }
-.price-button:hover {
-     background-color: #a5a3a3; 
-}
+
 .price-dropdown {
     position: absolute;
     top: calc(100% + 3px);
@@ -737,7 +735,9 @@ body {
     cursor: pointer;
     transition: transform .2s ease;
 }
-.mahsolat .small-images img:hover { transform: scale(.90); }
+.mahsolat .small-images img:hover { 
+    transform: scale(.90); 
+}
 .mahsolat .smallSwiper {
     display: block;
     width: 100%;
@@ -771,7 +771,9 @@ body {
     transition: opacity .2s ease;
 }
 .mahsolat .boxmahsol:hover .smallSwiper::part(button-prev),
-.mahsolat .boxmahsol:hover .smallSwiper::part(button-next) { opacity: 1; }
+.mahsolat .boxmahsol:hover .smallSwiper::part(button-next) { 
+    opacity: 1; 
+}
 
 /* متن محصول */
 .mahsolat .textss {
@@ -873,4 +875,64 @@ body {
     color: darkred;
     font-size: 13px;
     cursor: pointer;
+}
+
+/*  فقط عرض کادرهای بالا، مثل سایت اصلی  */
+.dastebox1 { 
+    padding: 7px 22px; 
+}
+
+.sorttitle1,
+.brandtitle1,
+.price-button,
+.colertitle1,
+.available,
+.category1,
+.ersaltitle1 {
+    padding-left: 23px;
+    padding-right: 23px;
+}
+.coler,
+.ersal1 { 
+    width: auto; 
+}
+
+/*  سایز نوشته‌ها  */
+.dastebox1 { font-size: 17px; padding: 7px 20px; }
+
+.sorttitle1,
+.brandtitle1,
+.price-button,
+.colertitle1,
+.available,
+.category1,
+.ersaltitle1 {
+    font-size: 16px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* هاور کادرهای فیلتر */
+.sorttitle1:hover,
+.price-button:hover,
+.brandtitle1:hover,
+.colertitle1:hover,
+.available:hover,
+.category1:hover:not(:has(.categorybox1:hover)),
+.ersaltitle1:hover {
+    background-color: #f0f0f0;
+}
+
+.clear-x {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ddd;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-right: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
 }
