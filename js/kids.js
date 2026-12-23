@@ -415,26 +415,25 @@ hearts.forEach((heart) => {
 });
 
 // ضبدر
-function addX(box) {
-    if (box.querySelector(".clear-x")) return;
+function addX(box) {if (box.querySelector(".clear-x")) return;
 
-    const x = document.createElement("span");
-    x.className = "clear-x";
-    x.textContent = "×";
-    x.onclick = (e) => {
-        e.preventDefault();
-        location.reload(); // صفحه از اول باز میشه
-    };
-    box.appendChild(x);
+    const x = document.createElement("span");
+    x.className = "clear-x";
+    x.textContent = "×";
+    x.onclick = (e) => {
+        e.preventDefault();
+        location.reload(); // صفحه از اول باز میشه
+    };
+    box.appendChild(x);
 }
 
 document.querySelector(".filterha1").addEventListener("change", (e) => {
-    if (e.target.type === "text") return;
+    if (e.target.type === "text") return;
 
-    const box = e.target.closest(".brand1, .coler, .category1, .ersal1, .price-filter");
-    if (!box) return;
+    const box = e.target.closest(".brand1, .coler, .category1, .ersal1, .price-filter, .available");
+    if (!box) return;
 
-    addX(box.querySelector(".brandtitle1, .colertitle1, .categorytitle1, .ersaltitle1, .price-button") || box);
+    addX(box.querySelector(".brandtitle1, .colertitle1, .categorytitle1, .ersaltitle1, .price-button") || box);
 });
 
 sortOptions.forEach(o => o.addEventListener("click", () => addX(sortTitle)));
