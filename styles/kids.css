@@ -618,7 +618,7 @@ body {
     position: relative;
     transition: margin .3s ease;
 }
-/* کارت روی محصول پایینی می‌آید و آن را هل نمی‌دهد */
+/* کارت روی محصول پایینی می‌آیاد */
 .mahsolat .boxmahsol:hover {
     z-index: 50;
     margin-bottom: -140px;
@@ -633,7 +633,7 @@ body {
 }
 .mahsolat .boxmahsol:hover .image-box {
     height: 460px;
-    margin-top: -20px;
+    margin-top: -5px;
     margin-bottom: -5px;
 }
 .mahsolat .favorite {
@@ -877,7 +877,9 @@ body {
     cursor: pointer;
 }
 
-/*  فقط عرض کادرهای بالا، مثل سایت اصلی  */
+/*  فقط عرض کادرهای بالا */
+
+  
 .dastebox1 { 
     padding: 7px 22px; 
 }
@@ -898,7 +900,9 @@ body {
 }
 
 /*  سایز نوشته‌ها  */
-.dastebox1 { font-size: 17px; padding: 7px 20px; }
+.dastebox1 { 
+    font-size: 17px; padding: 7px 20px; 
+}
 
 .sorttitle1,
 .brandtitle1,
@@ -958,9 +962,158 @@ body {
     border-color: #111;
     color: #fff;
 }
-.categorybox1 { height: auto; }
-.ersallist1 { max-height: none; width: 300px; }
+.categorybox1 { 
+    height: auto; 
+}
+.ersallist1 { 
+    max-height: none; width: 300px; 
+}
 
-.filterha1 { flex-wrap: wrap; }
-.filterha1 > * { white-space: nowrap; }
-.sortlist1, .brandbox1, .colerbox1, .categorybox1, .ersallist1, .price-dropdown { white-space: normal; }
+.filterha1 { 
+    flex-wrap: wrap; 
+}
+.filterha1 > * {
+     white-space: nowrap; 
+    }
+.sortlist1, .brandbox1, .colerbox1, .categorybox1, .ersallist1, .price-dropdown { 
+    white-space: normal; 
+}
+
+
+
+@media (max-width: 768px) {
+
+    /* محدوده اصلی صفحه */
+    .jabe1 {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+    }
+
+    /* دسته بندی ها: حرکت افقی با انگشت */
+    .daste1 {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 10px;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .daste1::-webkit-scrollbar {
+        display: none;
+    }
+
+    .dastebox1 {
+        flex: 0 0 auto;
+        min-width: max-content;
+    }
+
+    /* فیلترها: حرکت افقی با انگشت */
+    .filterha1 {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 8px;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .filterha1::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filterha1 > * {
+        flex: 0 0 auto;
+    }
+
+    /* محصولات: دو ستون */
+    .mahsolat {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-width: 100%;
+        gap: 10px;
+        margin: 10px auto;
+    }
+
+    /* اندازه عکس محصولات */
+    .mahsolat .image-box {
+        height: auto;
+        aspect-ratio: 3 / 4;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .mahsolat swiper-container {
+        height: 100%;
+    }
+
+    /* اندازه نوشته های کارت */
+    .mahsolat .textss {
+        min-height: 120px;
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .mahsolat .brand {
+        font-size: 11px;
+    }
+
+    .mahsolat .product-title {
+        font-size: 10px;
+    }
+
+    .mahsolat .gheymat {
+        font-size: 12px;
+    }
+
+    .mahsolat .old-price {
+        font-size: 10px;
+    }
+
+    /* کادرهای بازشونده فیلتر */
+    .price-dropdown,
+    .brandbox1,
+    .colerbox1,
+    .categorybox1,
+    .ersallist1 {
+        max-width: calc(100vw - 24px);
+    }
+
+    /* توضیحات پایین صفحه */
+    .description-section {
+        width: calc(100% - 24px);
+        margin: 25px auto;
+    }
+}
+
+/* تبلت */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .mahsolat {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        width: calc(100% - 30px);
+    }
+}
+
+/* غیرفعال کردن افکت هاور در گوشی */
+@media (hover: none) and (max-width: 768px) {
+
+    .mahsolat .boxmahsol:hover {
+        margin-bottom: 0;
+    }
+
+    .mahsolat .boxmahsol:hover .image-box {
+        height: auto;
+        margin: 0;
+    }
+}
+
+
