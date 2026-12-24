@@ -43,6 +43,7 @@ body {
     direction: rtl;
     text-align: right;
     padding: 5px;
+    margin-top: 155px;
     width: 100%;
 }
 
@@ -51,7 +52,7 @@ body {
 
 .gallery {
     position: sticky;
-    top: 20px;
+    top: 155px;
     align-self: start;
     display: flex;
     gap: 12px;
@@ -649,8 +650,8 @@ h4 {
 
 /* comment item */
 .comment-item {
-    border-bottom: 1px solid #ddd;
-    padding: 20px 0;
+    position: relative;
+    padding-bottom: 20px;
 }
 
 .comment-header {
@@ -706,6 +707,31 @@ h4 {
     color: #222;
 }
 
+.vote-buttons {
+    position: absolute;
+    left: 0;
+    bottom: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    direction: ltr;
+}
+
+.vote-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+
+/*swiper*/
 
 .mySwiper {
     position: relative;

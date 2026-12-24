@@ -1,4 +1,3 @@
-
 var swiper = new Swiper(".mySwiper", {
     slidesPerView: 6,
     slidesPerGroup: 1,
