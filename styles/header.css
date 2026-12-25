@@ -476,8 +476,8 @@ a {
     position: absolute;
     top: 50px;
     left: 0;
-    width: 300px;
-    height: 250px;
+    width: 370px;
+    height: 210px;
     padding: 20px;
     background: white;
     box-shadow: 0 4px 15px rgba(0,0,0,0.12);
@@ -500,6 +500,8 @@ a {
     color: #333;
 }
 
-#cart-icon:hover + .cart-popup {
+a#cart-icon:hover .cart-popup {
     display: flex;
+    margin-left: 45px;
+    margin-top: 40px;
 }
