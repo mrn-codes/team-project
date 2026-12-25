@@ -31,6 +31,8 @@ var swiper = new Swiper(".mySwiper", {
     }
 });
 
+<<<<<<< HEAD
+=======
 //point of view
 const goToReviews = document.querySelector(".go-to-reviews");
 const reviewsSection = document.querySelector(".reviews");
@@ -360,4 +362,5 @@ if (openSpecs && closeSpecs && specsOverlay) {
 
 }
 
+>>>>>>> ee1fc38c9932f5abed5a52b1c0066e6d04eb2e7b
 
