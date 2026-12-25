@@ -19,31 +19,32 @@
         <div class="gallery">
 
             <div class="main-image">
-                <img src="../../images/center pic 1.jpg" alt="">
+                <img src="image/d0f50d82c6c0901c62dd4ce720980a128638d51d_1796664267.jpg" alt="تصویر اصلی محصول">
                 <span class="discount">61%</span>
             </div>
 
             <div class="thumbnails">
-                <img src="../../images/senter pic 2.jpg" alt="">
-                <img src="../../images/center pic 3.jpg" alt="">
-                <img src="../../images/center pic4.jpg" alt="">
+                <img src="image/63243a2d67c16145e740cc01c4092694dca30f12_1796664267.jpg" alt="نمای اول">
+                <img src="image/0ba234fc576e1bfdcb38065abf6abfa0f64d8468_1789290246.jpg" alt="نمای دوم">
+                <img src="image/0ec930ae13086c537f9e2355633830971a7cf4ec_1789290268.jpg" alt="نمای سوم">
             </div>
 
         </div>
 
         <!-- product info-->
         <div class="product-info">
-
+<a href="../category/modvposhak.html" class="go-to-modvposhak">
         <div class="brand">
-    <span class="brand-icon">
-        <img src="../../images/brand pic.jpg" alt="">
-    </span>
+        <span class="brand-icon">
+        <img src="image/d1bec8d88c89b7446cf1f8a86a75eb63c0c46ed9_1792307704.jpg" alt="">
+        </span></a>
 
-    <span class="brand-name">دیفکتو</span>
+        <span class="brand-name">دیفکتو</span>
+        
     
-</div>
+        </div>
         <span class="product-title">
-    تاپ زنانه دیفکتو طرح خال‌خالی مدل I4048A
+          تاپ زنانه دیفکتو طرح خال‌خالی مدل I4048A
         </span>
 
         
@@ -51,9 +52,9 @@
                 <i class="fa-solid fa-star"></i>
                 <span>.۵</span>
                 <span>(امتیاز 3 خریدار)</span>
-                <button class="reviews-btn">
-                    1 دیدگاه>
+                <button class="reviews-btn"> <a href="#reviews" class="go-to-reviews">1 دیدگاه></a>
                 </button>
+                
             </div>
 
             <div class="price-section">
@@ -66,51 +67,97 @@
             </div>
 
             <div class="coupon-box">
-                <img src="../../images/code takhfif.png" alt="">
+                <img src="image/code takhfif.png" alt="">
 
 
             <div class="coupon-content">
            <strong>ارسال رایگان</strong>
               <span>
                     با کد تخفیف
+           
             <b id="couponCode">DSFRSS</b>
-               </span>
-               <i class="fa-solid fa-copy"></i>
-           </div>
+
+           <button class="copy-coupon" type="button" aria-label="کپی کد تخفیف">
+           <i class="fa-solid fa-copy"></i>
+           </button>
+
+           <span id="copyMessage"></span>
 
            </div>
 
+           </div>
 
-            <div class="color-section">
-                <h4>رنگ: صورتی</h4>
 
-                <div class="colors">
-                    <button class="color pink"></button>
+           
+       <div class="color-section">
+          <h4>رنگ: <span id="selectedColor">صورتی</span></h4>
 
-                </div>
-            </div>
+        <div class="colors">
+        <button class="color pink active"
+            data-color="صورتی"
+            aria-label="صورتی"></button>
+        </div>
+        </div>
 
-            <div class="size-section">
-                <h4>سایز:s</h4>
 
-                <div class="sizes">
-                    <button>xs</button>
-                    <button>s</button>
-                    <button>xl</button>
+           
+        <div class="size-section">
+        <h4>سایز: <span id="selectedSize"></span></h4>
 
-                </div>
-            </div>
+        <div class="sizes">
+        <button data-size="XS">XS</button>
+        <button data-size="S">S</button>
+        <button data-size="XL">XL</button>
+        </div>
+
+        </div>
+
             <br>
             <!--size guide-->
-            <button class="size-guide">
-                راهنمای سایز>
-            </button>
-
             
+         <a href="#" id="sizeGuideBtn" class="size-guide">
+                 راهنمای سایز
+        </a>
+
+        <div class="size-overlay" id="sizeOverlay">
+        <div class="size-modal">
+
+        <button class="size-close" id="sizeClose">×</button>
+
+        <img src="./image/Annotation 2026-12-22 124940.png" alt="" class="size-image">
+
+  </div>
+</div>
+
+
+            <!--favorite,list...-->
             <div class="buy-section">
                <button class="favorite">♡</button>
 
-               <button class="compare">☷</button>
+              
+               <button class="compare" id="openList">☷</button>
+
+            <div class="list-overlay" id="listModal">
+            <div class="list-modal">
+            <div class="modal-header">
+              <span>افزودن به لیست</span>
+              <button id="closeList">×</button>
+            </div>
+
+            <div class="modal-content" id="listContent">
+            <div class="create-list" id="createList">
+              <span>ساخت لیست جدید</span>
+              <span class="plus">+</span>
+            </div>
+            </div>
+
+            <div class="modal-footer">
+              <button class="back-btn" id="backList">بازگشت</button>
+              <button class="confirm-btn" id="confirmList" disabled>تأیید</button>
+            </div>
+            </div>
+        </div>
+
 
                <button class="add-cart">
                           افزودن به سبد خرید
@@ -121,31 +168,31 @@
             </div>
 
         </div>
-<!--seller section-->
+         <!--seller section-->
 
-<div class="seller-section">
+        <div class="seller-section">
 
-    <h3>فروشنده</h3>
+        <h3>فروشنده</h3>
 
-    <div class="seller-item">
-        <span class="seller-icon"><i class="fa-solid fa-shop"></i></span>
-        <div>
+        <div class="seller-item">
+        <span class="seller-icon"><i class="fa-solid fa-shop"></i></span> <a href="../category/modvposhak.html" class="go-to-modvposhak">
+        <div></a>
             <p>دیجی‌استایل</p>
             <strong class="seller-status">عملکرد عالی</strong>
         </div>
-    </div>
+     </div>
 
-    <div class="seller-item">
+        <div class="seller-item">
         <span class="seller-icon"><i class="fa-solid fa-user-tie"></i></span>
         <p>آماده ارسال</p>
-    </div>
+        </div>
 
-    <div class="seller-item">
+        <div class="seller-item">
         <span class="seller-icon"><i class="fa-solid fa-gauge"></i></span>
         <p>ضمانت اصالت و سلامت فیزیکی کالا</p>
-    </div>
+        </div>
 
-</div>
+        </div>
 
 
     </section>
@@ -190,54 +237,68 @@
         </div>
     </div>
 
-    <details class="more-details">
+    <!-- read more btn-->
+          <button type="button" class="read-more-btn" id="openSpecs">
+               خواندن ادامه ❯
+          </button>
 
-    <summary>خواندن ادامه ❯</summary>
+        <div class="specs-overlay" id="specsOverlay">
 
-    <div class="details-modal">
+        <div class="specs-modal">
 
-        <div class="modal-header">
+        <div class="specs-modal-header">
             <h3>مشخصات کالا</h3>
-            <span>×</span>
+            <button type="button" id="closeSpecs" aria-label="بستن">×</button>
         </div>
 
-        <div class="modal-body">
+        <!-- content lineament-->
+        <div class="specs-modal-body">
 
             <div class="detail-item">
-                <p>نوع تاپ و نیم تنه زنانه</p>
+                <span>نوع تاپ و نیم تنه زنانه</span>
                 <strong>تاپ</strong>
             </div>
 
             <div class="detail-item">
-                <p>جنس</p>
+                <span>جنس</span>
                 <strong>پنبه - الاستین</strong>
             </div>
 
             <div class="detail-item">
-                <p>طرح</p>
+                <span>طرح</span>
                 <strong>خال خالی</strong>
             </div>
 
             <div class="detail-item">
-                <p>قد</p>
+                <span>قد</span>
                 <strong>روی کمر - کراپ</strong>
             </div>
 
             <div class="detail-item">
-                <p>مدل یقه</p>
+                <span>مدل یقه</span>
                 <strong>هالتر</strong>
             </div>
 
             <div class="detail-item">
-                <p>نوع آستین</p>
+                <span>نوع آستین</span>
                 <strong>بدون آستین</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>جنس پارچه</span>
+                <strong>نخی</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>مناسب برای</span>
+                <strong>استفاده روزمره</strong>
             </div>
 
         </div>
 
     </div>
 
-</details>
+</div>
 
 </div>
 
@@ -252,58 +313,62 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 1.jpg">
+                <img src="image/f7f16a3e9bdf79e8dbc7983de4c07d58b9099864_1796664267.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل12214AX</p>
                 <del class="old-price">6.821.400</del>
                 <span class="discount-price">61%</span>
                 <div class="price-row">
                 <span class="new-price">2.644.400 تومان</span>
+                <a href="#../product/product.html" class="go-to-product"></a>
             </div>
                 
             </div>
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 2.jpg">
+                <img src="image/9e619a5895dad589922a71662e6f11b95c30592d_1796743347.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل12019AX</p>
                 <del class="old-price">6.378.400</del>
                 <span class="discount-price">61%</span>
                 <div class="price-row">
                 <span class="new-price">2.472.700 تومان</span>
+                <a href="#../product/product.html" class="go-to-product"></a>
             </div>
 
             </div>
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 3.jpg">
+                <img src="image/3ae280e130f68800806334372aed27c86bbcb666_1797331223.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل12410AX</p>
                 <del class="old-price">3.916.300</del>
                 <span class="discount-price">61%</span>
                 <div class="price-row">
                 <span class="new-price">1.518.400 تومان</span>
+                <a href="#../product/product.html" class="go-to-product"></a>
             </div>
 
             </div>
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 4.jpg">
+                <img src="image/2233e5bcfce43a30296d862dba85e22816a7b3ac_1797331223.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدلH1587AX</p>
                 <del class="old-price">5.631.300</del>
                 <span class="discount-price">61%</span>
                 <div class="price-row">
                 <span class="new-price">2.183.100 تومان</span>
+                <a href="#../product/product.html" class="go-to-product"></a>
             </div>
             </div>
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 5.jpg">
+                <img src="image/509ef5b6d27e2f26c3acc77e7b9c07e005b6131a_1796743347.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل16858AX</p>
                 <del class="old-price">5.855.900</del>
@@ -315,7 +380,7 @@
 
              <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 6.jpg">
+                <img src="image/2cf83f4ca2290929641b473e757fb527138ada04_1796743347.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل16809AX</p>
                 <del class="old-price">5.176.900</del>
@@ -327,7 +392,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 7.jpg">
+                <img src="image/7222799cf71b03a631c0e1272191781f9028e0cf_1786708133.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل18932AX</p>
                 <del class="old-price">3.293</del>
@@ -339,7 +404,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 8.jpg">
+                <img src="image/01b3fc551287f3d4b6863994d4246476ccbc8427_1796743348.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل13831AX</p>
                 <del class="old-price">5.774.400</del>
@@ -351,7 +416,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 9.jpg">
+                <img src="image/352883eb0be5021a70e591d71d6515177f69d5f8_1796743347.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل15444AX</p>
                 <del class="old-price">6.739.700</del>
@@ -363,7 +428,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swipr pic 10.jpg">
+                <img src="image/fbc767bcd4be52ded31b9bf2089313b9c3bf5643_1797331223.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل11123AX</p>
                 <del class="old-price">5.370.600</del>
@@ -375,7 +440,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 11.jpg">
+                <img src="image/ad9ee378c39d99c0e4e5b66f772540cac06ad614_1796743346.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل16809AX</p>
                 <del class="old-price">5.539.900</del>
@@ -387,7 +452,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 12.jpg">
+                <img src="image/e7308ac757a05dd851714f960c24b6c3d427549c_1794996427.jpg">
                 <span>سرژه</span>
                 <p>تاپ زنانه سرژه مدل 202700</p>
                 <del class="old-price">2.289.000</del>
@@ -399,7 +464,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 13.jpg">
+                <img src="image/3ba7ff8467d87656cd5006e0f9c73cf3d4eaaca3_1796743348.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل12009AX</p>
                 <del class="old-price">5.774.000</del>
@@ -411,7 +476,7 @@
 
             <div class="swiper-slide card">
                 <button class="favorite">♡</button>
-                <img src="../../images/swiper pic 14.jpg">
+                <img src="image/fab3b20b4792ff0cf219071d8749a602b76f234b_1786465947.jpg">
                 <span>دیفکتو</span>
                 <p>تاپ زنانه دیفکتو مدل34247AX</p>
                 <del class="old-price">2.319.000</del>
@@ -457,9 +522,75 @@
 
         <p>شما هم درباره این کالا دیدگاه ثبت کنید</p>
 
-        <button class="review-btn">
-            ثبت دیدگاه
-        </button>
+        
+         <!-- button form pov-->
+          <button id="openComment" class="comment-trigger">
+                 ثبت دیدگاه
+          </button>
+
+         <!-- view form pov-->
+        <div class="comment-overlay" id="commentOverlay">
+
+        <div class="comment-modal">
+
+        <div class="comment-header">
+          <span>ثبت دیدگاه</span>
+          <button id="closeComment">×</button>
+        </div>
+
+    <!-- product info form pov-->
+    <div class="comment-product">
+      <div class="product-info">
+        <span>تاپ زنانه دیکتاکو طرح خال‌خالی مدل</span>
+        <strong>I4048AX</strong>
+      </div>
+
+      <img src="./image/d0f50d82c6c0901c62dd4ce720980a128638d51d_1796664267.jpg" alt="">
+    </div>
+
+    <!--form pov-->
+    <div class="comment-form">
+
+      <label for="commentText">
+        متن دیدگاه:<span>*</span>
+      </label>
+
+      <textarea
+        id="commentText"
+        placeholder="لطفاً خود را در مورد این کالا با کاربران دیگر به اشتراک بگذارید..."
+      ></textarea>
+
+      <div class="comment-options">
+        <select id="commentName">
+          <option value="anonymous">ارسال با نام شما</option>
+          <option value="anonymous">ناشناس</option>
+        </select>
+      </div>
+
+      <div class="comment-question">
+        <label>
+          <input type="checkbox" id="durability">
+          دوام در برابر شستشو؟
+        </label>
+      </div>
+
+    </div>
+
+    <!-- record btn-->
+    <div class="comment-footer">
+      <button id="submitComment" disabled>
+        ثبت دیدگاه
+      </button>
+
+      <p>
+        ثبت دیدگاه به معنی موافقت با
+        <a href="#">قوانین دیجی‌استایل</a> است.
+      </p>
+    </div>
+
+  </div>
+</div>
+
 
     </div>
 
@@ -468,8 +599,7 @@
 
         <!-- comments sorting -->
         <div class="sort">
-            <span>مرتب سازی:</span> 
-            <i class="fa-solid fa-filter-list"></i>
+            <span>مرتب سازی:</span> <i class="fa-solid fa-filter-list"></i>
             <a href="#">جدیدترین</a>
             <a href="#">دیدگاه خریداران</a>
             <a href="#">مفیدترین</a>
@@ -503,10 +633,10 @@
             <p>خیلی زیبا بودن ممنونم</p>
 
             <div class="comment-info">
-                <span>دیجی کالا</span>
-                <i class="fa-solid fa-user-tie"></i>
+                <span>دیجی کالا</span><a href="../category/modvposhak.html">
+                <i class="fa-solid fa-user-tie"></i> <a href="../categoty/modvposhak" class="go-to-modvposhak"></a>
                 <span>صورتی</span>
-                <img src="../../images/pink pic.webp" alt="">
+                <img src="image/pink pic.webp" alt="">
                 <span>سایز M</span>
                 <i class="fa-solid fa-shirt"></i>
             </div>
