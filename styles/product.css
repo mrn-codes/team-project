@@ -74,12 +74,12 @@ body {
 
 .discount {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 0px;
+    right: 0px;
     background: #a00000;
     color: white;
     padding: 7px 10px;
-    font-size: 12px;
+    font-size: 20px;
 }
 
 .thumbnails {
@@ -281,6 +281,16 @@ h4 {
     cursor: pointer;
 }
 
+.favorite.active {
+    color: #000000;
+}
+
+.favorite {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
 .favorite,
 .compare {
     width: 45px;
@@ -305,19 +315,165 @@ h4 {
     background: #333;
 }
 
+/*list*/
+
+.list-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.32);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+}
+
+.list-modal {
+  width: 345px;
+  max-width: calc(100% - 32px);
+  height: 205px;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+}
+
+.modal-header {
+  padding: 10px 18px;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.modal-header button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-content {
+  flex: 1;
+  padding: 15px;
+}
+
+.create-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px;
+}
+
+.plus {
+  background: #111;
+  color: white;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  direction: rtl;
+}
+
+.modal-footer {
+  border-top: 1px solid #eee;
+  padding: 10px 12px;
+  display: flex;
+  gap: 6px;
+  height: 55px;
+}
+
+.modal-footer button {
+  flex: 1;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.back-btn {
+  background: white;
+  border: 1px solid #111;
+}
+
+.confirm-btn {
+  background: #dedee2;
+  color: white;
+  border: none;
+}
+
+.confirm-btn:not(:disabled) {
+  background: #111;
+  color: white;
+  cursor: pointer;
+}
+
+
 /* size guide*/
 
+
 .size-guide {
-    display: block;
-    margin-right: 0;
-    margin-left: auto;
-    margin-top: 15px;
-    background: transparent;
-    border: none;
-    color: #8b0000;
-    font-size: 12px;
-    cursor: pointer;
+  color: #8b2635;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
 }
+
+.size-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  z-index: 999999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.size-modal {
+  position: relative;
+  background: white;
+  width: 450px;
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 12px;
+  padding: 35px 15px 15px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.size-image {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.size-close {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 27px;
+  cursor: pointer;
+  color: #222;
+}
+
 
 /* explanation*/
 
@@ -427,7 +583,10 @@ h4 {
     margin-top: 25px;
     cursor: pointer;
 }
+
+
 /*read sequel*/
+
 .more-details {
     direction: rtl;
     margin-top: 20px;
@@ -482,6 +641,8 @@ h4 {
 .detail-item strong {
     font-size: 20px;
 }
+
+
 /* analogous product*/
 
 .related {
@@ -513,8 +674,6 @@ h4 {
     cursor: pointer;
 }
     
-   
-
 .card img {
     width: 100%;
     height: 190px;
@@ -605,6 +764,179 @@ h4 {
     color: #888;
     cursor: pointer;
 }
+
+
+.comment-trigger {
+  width: 100%;
+  height: 50px;
+  background: white;
+  border: 1px solid #777;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.comment-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 999999;
+  justify-content: center;
+  align-items: center;
+  direction: rtl;
+  padding: 15px;
+}
+
+.comment-modal {
+  width: 360px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: inherit;
+  animation: commentShow .25s ease;
+}
+
+@keyframes commentShow {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.comment-header {
+  height: 44px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.comment-header button {
+  background: none;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.comment-product {
+  margin: 0 15px;
+  padding: 15px 0;
+  height: 75px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  font-size: 11px;
+}
+
+.comment-product img {
+  width: 45px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding-top: 5px;
+  line-height: 2;
+}
+
+.comment-form {
+  padding: 20px 24px 12px;
+}
+
+.comment-form > label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.comment-form > label span {
+  color: red;
+}
+
+.comment-form textarea {
+  width: 100%;
+  height: 135px;
+  padding: 12px;
+  box-sizing: border-box;
+  resize: none;
+  border: 1px solid #ccc;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  direction: rtl;
+}
+
+.comment-form textarea:focus {
+  border-color: #777;
+}
+
+.comment-options {
+  border: 1px solid #ccc;
+  border-top: none;
+  padding: 7px;
+}
+
+.comment-options select {
+  border: none;
+  background: #f5f5f5;
+  padding: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  direction: rtl;
+}
+
+.comment-question {
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.comment-question input {
+  vertical-align: middle;
+}
+
+.comment-footer {
+  border-top: 1px solid #eee;
+  margin-top: 28px;
+  padding: 12px 15px 15px;
+  text-align: center;
+}
+
+.comment-footer button {
+  width: 100%;
+  height: 38px;
+  border: none;
+  background: #222;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.comment-footer button:disabled {
+  background: #dedee2;
+  cursor: not-allowed;
+}
+
+.comment-footer p {
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+.comment-footer a {
+  color: #b52c48;
+  text-decoration: none;
+}
+
 
 .vote-buttons {
     display: flex;
@@ -770,5 +1102,118 @@ h4 {
 .mySwiper .swiper-button-prev::after {
     font-family: swiper-icons;
     font-size: 12px !important;
+    font-weight: bold;
+}
+
+/*read more*/
+
+.read-more-btn {
+    background: transparent;
+    border: none;
+    color: #777;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 15px 0;
+}
+
+.specs-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 10px;
+}
+    
+
+.specs-overlay.active {
+    display: flex;
+}
+
+.specs-modal {
+    background: #fff;
+    width: 100%;
+    max-width: 360px;
+    height: 95vh;
+    max-height: 750px;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    direction: rtl;
+    animation: specsOpen 0.25s ease;
+}
+
+/* animation*/
+@keyframes specsOpen {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.specs-modal-header {
+    min-height: 55px;
+    padding: 0 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #eee;
+}
+
+.specs-modal-header h3 {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.specs-modal-header button {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #222;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.specs-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 15px;
+}
+
+.detail-item {
+    min-height: 61px;
+    padding: 15px 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.detail-item span {
+    font-size: 11px;
+    color: #999;
+}
+
+.detail-item strong {
+    font-size: 13px;
+    color: #33334d;
     font-weight: bold;
 }
